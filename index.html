@@ -17,11 +17,7 @@
       --accent-2: #22c55e;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -31,10 +27,7 @@
       padding: 20px;
     }
 
-    .container {
-      max-width: 1320px;
-      margin: 0 auto;
-    }
+    .container { max-width: 1320px; margin: 0 auto; }
 
     header {
       display: flex;
@@ -47,15 +40,8 @@
       border-bottom: 1px solid var(--border);
     }
 
-    h1 {
-      font-size: 1.4rem;
-      font-weight: 700;
-    }
-
-    .subtitle {
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
+    h1 { font-size: 1.4rem; font-weight: 700; }
+    .subtitle { color: var(--muted); font-size: 0.9rem; }
 
     .grid {
       display: grid;
@@ -65,9 +51,7 @@
     }
 
     @media (max-width: 920px) {
-      .grid {
-        grid-template-columns: 1fr;
-      }
+      .grid { grid-template-columns: 1fr; }
     }
 
     .card {
@@ -77,9 +61,7 @@
       padding: 16px;
     }
 
-    .card + .card {
-      margin-top: 16px;
-    }
+    .card + .card { margin-top: 16px; }
 
     label {
       display: block;
@@ -99,23 +81,9 @@
       font-size: 0.9rem;
     }
 
-    textarea {
-      min-height: 120px;
-      resize: vertical;
-      font-family: inherit;
-    }
-
-    input[type="color"] {
-      height: 38px;
-      padding: 2px 4px;
-      cursor: pointer;
-    }
-
-    input[type="range"] {
-      padding: 4px 0;
-      border: none;
-      background: transparent;
-    }
+    textarea { min-height: 120px; resize: vertical; font-family: inherit; }
+    input[type="color"] { height: 38px; padding: 2px 4px; cursor: pointer; }
+    input[type="range"] { padding: 4px 0; border: none; background: transparent; }
 
     .row-2 {
       display: grid;
@@ -124,9 +92,7 @@
       margin-bottom: 12px;
     }
 
-    .field {
-      margin-bottom: 12px;
-    }
+    .field { margin-bottom: 12px; }
 
     .range-header {
       display: flex;
@@ -150,40 +116,15 @@
       font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
-      transition: opacity 0.15s ease, transform 0.08s ease;
     }
 
-    button:active {
-      transform: scale(0.98);
-    }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary { background: var(--accent); color: #061018; }
+    .btn-success { background: var(--accent-2); color: #05160b; }
+    .btn-secondary { background: var(--panel-2); color: var(--text); border-color: var(--border); }
+    .btn-sm { padding: 6px 10px; font-size: 0.78rem; width: 100%; }
 
-    button:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #061018;
-    }
-
-    .btn-success {
-      background: var(--accent-2);
-      color: #05160b;
-    }
-
-    .btn-secondary {
-      background: var(--panel-2);
-      color: var(--text);
-      border-color: var(--border);
-    }
-
-    .status {
-      margin-top: 10px;
-      font-size: 0.84rem;
-      color: var(--muted);
-      min-height: 20px;
-    }
+    .status { margin-top: 10px; font-size: 0.84rem; color: var(--muted); min-height: 20px; }
 
     .preview-header {
       display: flex;
@@ -238,11 +179,7 @@
       padding: 8px;
     }
 
-    .checkerboard img {
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-    }
+    .checkerboard img { max-width: 100%; max-height: 100%; object-fit: contain; }
 
     .sticker-label {
       font-size: 0.82rem;
@@ -253,15 +190,7 @@
       color: #e2e8f0;
     }
 
-    .btn-sm {
-      padding: 6px 10px;
-      font-size: 0.78rem;
-      width: 100%;
-    }
-
-    .hidden {
-      display: none;
-    }
+    .hidden { display: none; }
   </style>
 </head>
 <body>
@@ -269,7 +198,7 @@
     <header>
       <div>
         <h1>HD Modern Sticker & Graphic Batch Generator</h1>
-        <p class="subtitle">Modern die-cut graphic stickers (no text needed) + text mode • Unlimited batch PNG/ZIP export</p>
+        <p class="subtitle">20 modern die-cut shapes + cycle variations • Unlimited batch PNG/ZIP export</p>
       </div>
       <div class="btn-group">
         <button id="renderBtn" class="btn-primary" type="button">Generate Batch</button>
@@ -289,15 +218,15 @@
               </select>
             </div>
             <div>
-              <label for="batchCount">Batch Count (Unlimited)</label>
-              <input id="batchCount" type="number" min="1" max="1000" value="24" />
+              <label for="batchCount">Batch Count</label>
+              <input id="batchCount" type="number" min="1" max="1000" value="20" />
             </div>
           </div>
 
           <div id="graphicControls" class="field">
             <label for="shapeSelect">Graphic Style</label>
             <select id="shapeSelect">
-              <option value="mix" selected>Mixed Modern Pack (Auto Variety)</option>
+              <option value="mix" selected>Mixed 20-Shape Pack (Low Repeat)</option>
               <option value="starburst">Starburst / Pop Badge</option>
               <option value="shield">Gaming Shield Crest</option>
               <option value="bolt">Lightning Bolt</option>
@@ -308,6 +237,16 @@
               <option value="gem">Faceted Gem</option>
               <option value="sun">Retro Horizon Sun</option>
               <option value="orbit">Cosmic Orbit Ring</option>
+              <option value="star">5-Point Bold Star</option>
+              <option value="hexagon">Hexagon Badge</option>
+              <option value="arrow">Bold Up Arrow</option>
+              <option value="wave">Ocean Wave Crest</option>
+              <option value="ring">Neon Target Ring</option>
+              <option value="diamond">Classic Diamond</option>
+              <option value="clover">4-Leaf Badge</option>
+              <option value="moon">Crescent Moon</option>
+              <option value="prism">Triangle Prism</option>
+              <option value="pill">Capsule Pill</option>
             </select>
             <div class="btn-group">
               <button class="btn-secondary btn-sm preset-count" data-count="20" type="button">20 Pack</button>
@@ -402,16 +341,10 @@ COZY GAMING ONLY</textarea>
 
   <script>
     const SHAPES = [
-      "starburst",
-      "shield",
-      "bolt",
-      "heart",
-      "crosshair",
-      "crown",
-      "flame",
-      "gem",
-      "sun",
-      "orbit"
+      "starburst", "shield", "bolt", "heart", "crosshair",
+      "crown", "flame", "gem", "sun", "orbit",
+      "star", "hexagon", "arrow", "wave", "ring",
+      "diamond", "clover", "moon", "prism", "pill"
     ];
 
     const PALETTES = {
@@ -420,19 +353,23 @@ COZY GAMING ONLY</textarea>
         { main: "#00d4ff", accent: "#7b2cbf", dark: "#0f172a" },
         { main: "#22c55e", accent: "#facc15", dark: "#052e16" },
         { main: "#f97316", accent: "#fef08a", dark: "#1c1917" },
-        { main: "#a855f7", accent: "#38bdf8", dark: "#1e1b4b" }
+        { main: "#a855f7", accent: "#38bdf8", dark: "#1e1b4b" },
+        { main: "#ec4899", accent: "#fde047", dark: "#1f0914" },
+        { main: "#06b6d4", accent: "#fb923c", dark: "#082f49" }
       ],
       retro: [
         { main: "#f43f5e", accent: "#fbbf24", dark: "#27141c" },
         { main: "#fb923c", accent: "#fde047", dark: "#1f1612" },
         { main: "#14b8a6", accent: "#fde68a", dark: "#0f2926" },
-        { main: "#e11d48", accent: "#fda4af", dark: "#1f0b12" }
+        { main: "#e11d48", accent: "#fda4af", dark: "#1f0b12" },
+        { main: "#eab308", accent: "#f97316", dark: "#271e07" }
       ],
       cyber: [
         { main: "#06b6d4", accent: "#e879f9", dark: "#090d16" },
         { main: "#8b5cf6", accent: "#22d3ee", dark: "#0c0a1d" },
         { main: "#10b981", accent: "#60a5fa", dark: "#071814" },
-        { main: "#ec4899", accent: "#38bdf8", dark: "#190914" }
+        { main: "#ec4899", accent: "#38bdf8", dark: "#190914" },
+        { main: "#3b82f6", accent: "#a3e635", dark: "#0b1528" }
       ]
     };
 
@@ -456,11 +393,11 @@ COZY GAMING ONLY</textarea>
     const statusText = document.getElementById("statusText");
     const countBadge = document.getElementById("countBadge");
     const previewGrid = document.getElementById("previewGrid");
-
     const renderBtn = document.getElementById("renderBtn");
     const zipBtn = document.getElementById("zipBtn");
 
     let generatedItems = [];
+    let renderToken = 0;
 
     function updateLabels() {
       borderVal.textContent = borderRange.value;
@@ -468,41 +405,34 @@ COZY GAMING ONLY</textarea>
       tiltVal.textContent = (deg > 0 ? "+" + deg : deg) + "°";
     }
 
-    function pickColors(index, customMain) {
+    function pickColors(index, cycle, customMain) {
       if (paletteSelect.value === "custom") {
-        return {
-          main: customMain,
-          accent: "#ffffff",
-          dark: "#0f172a"
-        };
+        return { main: customMain, accent: "#ffffff", dark: "#0f172a" };
       }
       const list = PALETTES[paletteSelect.value] || PALETTES.vibrant;
-      return list[index % list.length];
+      return list[(index + cycle * 2) % list.length];
     }
 
-    function drawGraphicMotif(ctx, shape, r, colors, variantSeed) {
+    function drawGraphicMotif(ctx, shape, r, colors, cycle) {
       ctx.lineJoin = "round";
       ctx.lineCap = "round";
 
       if (shape === "starburst") {
-        const spikes = 12 + (variantSeed % 3) * 2;
-        const outerR = r * 0.92;
-        const innerR = r * 0.56;
+        const spikes = 10 + ((cycle + 1) % 4) * 2;
         ctx.beginPath();
         for (let i = 0; i < spikes * 2; i++) {
-          const rad = i % 2 === 0 ? outerR : innerR;
-          const angle = (i * Math.PI) / spikes;
-          const x = Math.cos(angle) * rad;
-          const y = Math.sin(angle) * rad;
+          const rad = i % 2 === 0 ? r * 0.92 : r * 0.55;
+          const ang = (i * Math.PI) / spikes;
+          const x = Math.cos(ang) * rad;
+          const y = Math.sin(ang) * rad;
           if (i === 0) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
         }
         ctx.closePath();
         ctx.fillStyle = colors.main;
         ctx.fill();
-
         ctx.beginPath();
-        ctx.arc(0, 0, r * 0.36, 0, Math.PI * 2);
+        ctx.arc(0, 0, r * 0.35, 0, Math.PI * 2);
         ctx.fillStyle = colors.accent;
         ctx.fill();
       } else if (shape === "shield") {
@@ -515,19 +445,8 @@ COZY GAMING ONLY</textarea>
         ctx.closePath();
         ctx.fillStyle = colors.main;
         ctx.fill();
-
         ctx.beginPath();
-        ctx.moveTo(0, -r * 0.52);
-        ctx.lineTo(r * 0.16, -r * 0.14);
-        ctx.lineTo(r * 0.55, -r * 0.14);
-        ctx.lineTo(r * 0.24, r * 0.12);
-        ctx.lineTo(r * 0.36, r * 0.52);
-        ctx.lineTo(0, r * 0.28);
-        ctx.lineTo(-r * 0.36, r * 0.52);
-        ctx.lineTo(-r * 0.24, r * 0.12);
-        ctx.lineTo(-r * 0.55, -r * 0.14);
-        ctx.lineTo(-r * 0.16, -r * 0.14);
-        ctx.closePath();
+        ctx.arc(0, 0, r * 0.32, 0, Math.PI * 2);
         ctx.fillStyle = colors.accent;
         ctx.fill();
       } else if (shape === "bolt") {
@@ -542,48 +461,23 @@ COZY GAMING ONLY</textarea>
         ctx.fillStyle = colors.main;
         ctx.fill();
       } else if (shape === "heart") {
-        const step = (r * 1.55) / 10;
-        const grid = [
-          "..XX...XX..",
-          ".XXXX.XXXX.",
-          "XXXXXXXXXXX",
-          "XXXXXXXXXXX",
-          ".XXXXXXXXX.",
-          "..XXXXXXX..",
-          "...XXXXX...",
-          "....XXX....",
-          ".....X....."
-        ];
-        const offsetY = -(grid.length * step) / 2;
-        for (let row = 0; row < grid.length; row++) {
-          for (let col = 0; col < grid[row].length; col++) {
-            if (grid[row][col] === "X") {
-              const x = (col - grid[row].length / 2) * step;
-              const y = offsetY + row * step;
-              ctx.fillStyle = row < 3 && col > 1 && col < 4 ? colors.accent : colors.main;
-              ctx.fillRect(x, y, step + 1, step + 1);
-            }
-          }
-        }
+        ctx.beginPath();
+        ctx.moveTo(0, r * 0.85);
+        ctx.bezierCurveTo(-r * 1.05, r * 0.15, -r * 0.88, -r * 0.85, 0, -r * 0.32);
+        ctx.bezierCurveTo(r * 0.88, -r * 0.85, r * 1.05, r * 0.15, 0, r * 0.85);
+        ctx.closePath();
+        ctx.fillStyle = colors.main;
+        ctx.fill();
       } else if (shape === "crosshair") {
         ctx.beginPath();
         ctx.arc(0, 0, r * 0.78, 0, Math.PI * 2);
         ctx.strokeStyle = colors.main;
         ctx.lineWidth = r * 0.18;
         ctx.stroke();
-
         ctx.beginPath();
         ctx.arc(0, 0, r * 0.22, 0, Math.PI * 2);
         ctx.fillStyle = colors.accent;
         ctx.fill();
-
-        const armLen = r * 0.96;
-        const armThick = r * 0.16;
-        ctx.fillStyle = colors.main;
-        ctx.fillRect(-armThick / 2, -armLen, armThick, armLen * 0.55);
-        ctx.fillRect(-armThick / 2, armLen * 0.45, armThick, armLen * 0.55);
-        ctx.fillRect(-armLen, -armThick / 2, armLen * 0.55, armThick);
-        ctx.fillRect(armLen * 0.45, -armThick / 2, armLen * 0.55, armThick);
       } else if (shape === "crown") {
         ctx.beginPath();
         ctx.moveTo(-r * 0.82, r * 0.52);
@@ -596,7 +490,6 @@ COZY GAMING ONLY</textarea>
         ctx.closePath();
         ctx.fillStyle = colors.main;
         ctx.fill();
-
         ctx.fillStyle = colors.accent;
         ctx.fillRect(-r * 0.82, r * 0.56, r * 1.64, r * 0.22);
       } else if (shape === "flame") {
@@ -606,14 +499,6 @@ COZY GAMING ONLY</textarea>
         ctx.bezierCurveTo(-r * 0.85, r * 0.62, -r * 0.75, -r * 0.25, 0, -r * 0.95);
         ctx.closePath();
         ctx.fillStyle = colors.main;
-        ctx.fill();
-
-        ctx.beginPath();
-        ctx.moveTo(0, -r * 0.25);
-        ctx.bezierCurveTo(r * 0.36, r * 0.15, r * 0.38, r * 0.65, 0, r * 0.82);
-        ctx.bezierCurveTo(-r * 0.38, r * 0.65, -r * 0.36, r * 0.15, 0, -r * 0.25);
-        ctx.closePath();
-        ctx.fillStyle = colors.accent;
         ctx.fill();
       } else if (shape === "gem") {
         ctx.beginPath();
@@ -625,16 +510,6 @@ COZY GAMING ONLY</textarea>
         ctx.closePath();
         ctx.fillStyle = colors.main;
         ctx.fill();
-
-        ctx.beginPath();
-        ctx.moveTo(-r * 0.45, -r * 0.72);
-        ctx.lineTo(r * 0.45, -r * 0.72);
-        ctx.lineTo(r * 0.25, -r * 0.18);
-        ctx.lineTo(0, r * 0.92);
-        ctx.lineTo(-r * 0.25, -r * 0.18);
-        ctx.closePath();
-        ctx.fillStyle = colors.accent;
-        ctx.fill();
       } else if (shape === "sun") {
         ctx.save();
         ctx.beginPath();
@@ -642,20 +517,17 @@ COZY GAMING ONLY</textarea>
         ctx.fillStyle = colors.main;
         ctx.fill();
         ctx.clip();
-
         ctx.fillStyle = colors.accent;
         const stripeH = r * 0.11;
         for (let y = r * 0.05; y < r * 0.85; y += stripeH * 1.75) {
           ctx.fillRect(-r, y, r * 2, stripeH);
         }
         ctx.restore();
-      } else {
-        // orbit
+      } else if (shape === "orbit") {
         ctx.beginPath();
         ctx.arc(0, 0, r * 0.45, 0, Math.PI * 2);
         ctx.fillStyle = colors.main;
         ctx.fill();
-
         ctx.save();
         ctx.rotate(-0.45);
         ctx.beginPath();
@@ -664,10 +536,132 @@ COZY GAMING ONLY</textarea>
         ctx.lineWidth = r * 0.14;
         ctx.stroke();
         ctx.restore();
+      } else if (shape === "star") {
+        ctx.beginPath();
+        for (let i = 0; i < 10; i++) {
+          const rad = i % 2 === 0 ? r * 0.92 : r * 0.42;
+          const ang = -Math.PI / 2 + (i * Math.PI) / 5;
+          const x = Math.cos(ang) * rad;
+          const y = Math.sin(ang) * rad;
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+        ctx.fillStyle = colors.main;
+        ctx.fill();
+      } else if (shape === "hexagon") {
+        ctx.beginPath();
+        for (let i = 0; i < 6; i++) {
+          const ang = (i * Math.PI) / 3;
+          const x = Math.cos(ang) * r * 0.86;
+          const y = Math.sin(ang) * r * 0.86;
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+        ctx.fillStyle = colors.main;
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(0, 0, r * 0.36, 0, Math.PI * 2);
+        ctx.fillStyle = colors.accent;
+        ctx.fill();
+      } else if (shape === "arrow") {
+        ctx.beginPath();
+        ctx.moveTo(0, -r * 0.92);
+        ctx.lineTo(r * 0.78, -r * 0.08);
+        ctx.lineTo(r * 0.36, -r * 0.08);
+        ctx.lineTo(r * 0.36, r * 0.88);
+        ctx.lineTo(-r * 0.36, r * 0.88);
+        ctx.lineTo(-r * 0.36, -r * 0.08);
+        ctx.lineTo(-r * 0.78, -r * 0.08);
+        ctx.closePath();
+        ctx.fillStyle = colors.main;
+        ctx.fill();
+      } else if (shape === "wave") {
+        ctx.beginPath();
+        ctx.arc(0, 0, r * 0.84, 0, Math.PI * 2);
+        ctx.fillStyle = colors.main;
+        ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(-r * 0.72, r * 0.1);
+        ctx.quadraticCurveTo(-r * 0.3, -r * 0.45, 0, r * 0.05);
+        ctx.quadraticCurveTo(r * 0.35, r * 0.52, r * 0.72, -r * 0.05);
+        ctx.lineTo(r * 0.72, r * 0.65);
+        ctx.lineTo(-r * 0.72, r * 0.65);
+        ctx.closePath();
+        ctx.fillStyle = colors.accent;
+        ctx.fill();
+      } else if (shape === "ring") {
+        ctx.beginPath();
+        ctx.arc(0, 0, r * 0.8, 0, Math.PI * 2);
+        ctx.strokeStyle = colors.main;
+        ctx.lineWidth = r * 0.24;
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(0, 0, r * 0.34, 0, Math.PI * 2);
+        ctx.fillStyle = colors.accent;
+        ctx.fill();
+      } else if (shape === "diamond") {
+        ctx.beginPath();
+        ctx.moveTo(0, -r * 0.92);
+        ctx.lineTo(r * 0.76, 0);
+        ctx.lineTo(0, r * 0.92);
+        ctx.lineTo(-r * 0.76, 0);
+        ctx.closePath();
+        ctx.fillStyle = colors.main;
+        ctx.fill();
+      } else if (shape === "clover") {
+        const offsets = [
+          [0, -r * 0.42],
+          [r * 0.42, 0],
+          [0, r * 0.42],
+          [-r * 0.42, 0]
+        ];
+        ctx.fillStyle = colors.main;
+        offsets.forEach(([ox, oy]) => {
+          ctx.beginPath();
+          ctx.arc(ox, oy, r * 0.44, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        ctx.beginPath();
+        ctx.arc(0, 0, r * 0.22, 0, Math.PI * 2);
+        ctx.fillStyle = colors.accent;
+        ctx.fill();
+      } else if (shape === "moon") {
+        ctx.beginPath();
+        ctx.arc(0, 0, r * 0.82, -Math.PI * 0.7, Math.PI * 0.7);
+        ctx.quadraticCurveTo(r * 0.1, 0, 0, -r * 0.82);
+        ctx.closePath();
+        ctx.fillStyle = colors.main;
+        ctx.fill();
+      } else if (shape === "prism") {
+        ctx.beginPath();
+        ctx.moveTo(0, -r * 0.86);
+        ctx.lineTo(r * 0.88, r * 0.74);
+        ctx.lineTo(-r * 0.88, r * 0.74);
+        ctx.closePath();
+        ctx.fillStyle = colors.main;
+        ctx.fill();
+      } else {
+        // pill
+        ctx.fillStyle = colors.main;
+        ctx.beginPath();
+        ctx.roundRect(-r * 0.88, -r * 0.44, r * 1.76, r * 0.88, r * 0.44);
+        ctx.fill();
+        ctx.fillStyle = colors.accent;
+        ctx.fillRect(-r * 0.14, -r * 0.44, r * 0.28, r * 0.88);
+      }
+
+      // Cycle variation: add corner accent dot or inner ring on later cycles so repeated shapes look distinct
+      if (cycle > 0) {
+        ctx.fillStyle = colors.accent;
+        ctx.beginPath();
+        ctx.arc(r * 0.65, -r * 0.65, r * (0.12 + (cycle % 3) * 0.04), 0, Math.PI * 2);
+        ctx.fill();
       }
     }
 
-    async function renderStickerItem(index, totalCount, options) {
+    async function renderStickerItem(index, options) {
       const size = options.size;
       const canvas = document.createElement("canvas");
       canvas.width = size;
@@ -675,12 +669,14 @@ COZY GAMING ONLY</textarea>
       const ctx = canvas.getContext("2d");
       ctx.clearRect(0, 0, size, size);
 
-      const colors = pickColors(index, options.primaryColor);
+      const basePool = options.shape === "mix" ? SHAPES : [options.shape];
+      const shapeName = basePool[index % basePool.length];
+      const cycle = Math.floor(index / basePool.length);
+      const colors = pickColors(index, cycle, options.primaryColor);
       const radius = size * 0.34;
       const tiltRad = ((options.tilt + ((index % 5) - 2) * 2) * Math.PI) / 180;
       const borderPx = options.border * (size / 3000) * 2.4;
 
-      // Render graphic on an offscreen buffer first so die-cut border wraps the exact silhouette
       const offscreen = document.createElement("canvas");
       offscreen.width = size;
       offscreen.height = size;
@@ -691,11 +687,7 @@ COZY GAMING ONLY</textarea>
       octx.rotate(tiltRad);
 
       if (options.mode === "graphic") {
-        const chosenShape =
-          options.shape === "mix"
-            ? SHAPES[index % SHAPES.length]
-            : options.shape;
-        drawGraphicMotif(octx, chosenShape, radius, colors, index);
+        drawGraphicMotif(octx, shapeName, radius, colors, cycle);
       } else {
         const line = options.lines[index % options.lines.length] || "STICKER";
         octx.font = `900 ${Math.round(size * 0.13)}px Impact, Haettenschweiler, sans-serif`;
@@ -706,7 +698,6 @@ COZY GAMING ONLY</textarea>
       }
       octx.restore();
 
-      // Die-cut outline by stamping offscreen silhouette around offsets
       ctx.save();
       if (options.shadow !== "none") {
         ctx.shadowColor = "rgba(0, 0, 0, 0.45)";
@@ -720,7 +711,6 @@ COZY GAMING ONLY</textarea>
         borderCanvas.width = size;
         borderCanvas.height = size;
         const bctx = borderCanvas.getContext("2d");
-
         const steps = 24;
         for (let s = 0; s < steps; s++) {
           const ang = (s * Math.PI * 2) / steps;
@@ -729,7 +719,6 @@ COZY GAMING ONLY</textarea>
         bctx.globalCompositeOperation = "source-in";
         bctx.fillStyle = options.borderColor;
         bctx.fillRect(0, 0, size, size);
-
         ctx.drawImage(borderCanvas, 0, 0);
       }
 
@@ -737,17 +726,15 @@ COZY GAMING ONLY</textarea>
       ctx.drawImage(offscreen, 0, 0);
       ctx.restore();
 
-      const shapeName =
-        options.mode === "graphic"
-          ? (options.shape === "mix" ? SHAPES[index % SHAPES.length] : options.shape)
-          : "text";
-      const fileName = `${String(index + 1).padStart(3, "0")}-${shapeName}-sticker.png`;
+      const label = options.mode === "graphic"
+        ? `${index + 1}. ${shapeName.toUpperCase()}${cycle > 0 ? ` V${cycle + 1}` : ""}`
+        : `${index + 1}. ${options.lines[index % options.lines.length]}`;
 
       return new Promise((resolve) => {
         canvas.toBlob((blob) => {
           resolve({
-            name: fileName,
-            title: `${index + 1}. ${shapeName.toUpperCase()}`,
+            name: `${String(index + 1).padStart(3, "0")}-${shapeName}-v${cycle + 1}.png`,
+            title: label,
             blob,
             dataUrl: canvas.toDataURL("image/png")
           });
@@ -765,11 +752,9 @@ COZY GAMING ONLY</textarea>
     }
 
     async function runBatch() {
+      const token = ++renderToken;
       const requestedCount = Math.max(1, Math.min(1000, Number(batchCount.value) || 20));
-      const lines = linesInput.value
-        .split(/\r?\n/)
-        .map((l) => l.trim())
-        .filter(Boolean);
+      const lines = linesInput.value.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
 
       const options = {
         mode: modeSelect.value,
@@ -787,12 +772,16 @@ COZY GAMING ONLY</textarea>
 
       previewGrid.innerHTML = "";
       generatedItems = [];
+      countBadge.textContent = "0 stickers";
       zipBtn.disabled = true;
       renderBtn.disabled = true;
       statusText.textContent = `Generating ${total} HD stickers (${options.size}×${options.size}px)...`;
 
       for (let i = 0; i < total; i++) {
-        const item = await renderStickerItem(i, total, options);
+        if (token !== renderToken) return;
+        const item = await renderStickerItem(i, options);
+        if (token !== renderToken) return;
+
         generatedItems.push(item);
 
         const tile = document.createElement("div");
@@ -820,9 +809,10 @@ COZY GAMING ONLY</textarea>
         tile.appendChild(label);
         tile.appendChild(dlBtn);
         previewGrid.appendChild(tile);
+
+        countBadge.textContent = `${generatedItems.length} sticker${generatedItems.length > 1 ? "s" : ""}`;
       }
 
-      countBadge.textContent = `${generatedItems.length} stickers`;
       statusText.textContent = `${generatedItems.length} transparent HD PNGs ready.`;
       zipBtn.disabled = generatedItems.length === 0;
       renderBtn.disabled = false;
@@ -832,7 +822,6 @@ COZY GAMING ONLY</textarea>
       if (!generatedItems.length || typeof JSZip === "undefined") return;
       zipBtn.disabled = true;
       statusText.textContent = "Creating ZIP archive...";
-
       try {
         const zip = new JSZip();
         for (const item of generatedItems) {
