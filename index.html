@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Modern HD Sticker Generator</title>
+  <title>Modern Sticker Studio</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
   <style>
     :root {
-      --bg: #0b0f17;
-      --panel: #131a26;
-      --panel-2: #1a2334;
-      --border: #28344b;
-      --text: #eef3fb;
+      --bg: #090d16;
+      --panel: #111827;
+      --panel-2: #192234;
+      --border: #27344f;
+      --text: #f1f5f9;
       --muted: #94a3b8;
       --accent: #38bdf8;
       --accent-2: #22c55e;
@@ -23,11 +23,11 @@
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
       padding: 20px;
+      line-height: 1.5;
     }
 
-    .container { max-width: 1320px; margin: 0 auto; }
+    .wrap { max-width: 1280px; margin: 0 auto; }
 
     header {
       display: flex;
@@ -35,23 +35,23 @@
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      margin-bottom: 20px;
       padding-bottom: 14px;
+      margin-bottom: 20px;
       border-bottom: 1px solid var(--border);
     }
 
-    h1 { font-size: 1.4rem; font-weight: 700; }
-    .subtitle { color: var(--muted); font-size: 0.9rem; }
+    h1 { font-size: 1.35rem; }
+    .sub { color: var(--muted); font-size: 0.88rem; }
 
-    .grid {
+    .layout {
       display: grid;
-      grid-template-columns: 390px 1fr;
+      grid-template-columns: 360px 1fr;
       gap: 20px;
       align-items: start;
     }
 
-    @media (max-width: 920px) {
-      .grid { grid-template-columns: 1fr; }
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
     }
 
     .card {
@@ -61,15 +61,8 @@
       padding: 16px;
     }
 
-    .card + .card { margin-top: 16px; }
-
-    label {
-      display: block;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: #cbd5e1;
-      margin-bottom: 6px;
-    }
+    .field { margin-bottom: 12px; }
+    label { display: block; font-size: 0.84rem; font-weight: 600; color: #cbd5e1; margin-bottom: 6px; }
 
     select, input[type="number"], input[type="color"], input[type="range"] {
       width: 100%;
@@ -82,18 +75,11 @@
     }
 
     input[type="color"] { height: 38px; padding: 2px 4px; cursor: pointer; }
-    input[type="range"] { padding: 4px 0; border: none; background: transparent; }
+    input[type="range"] { border: none; background: transparent; padding: 4px 0; }
 
-    .row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
-    .field { margin-bottom: 12px; }
-
-    .range-header {
+    .range-top {
       display: flex;
       justify-content: space-between;
       font-size: 0.82rem;
@@ -101,55 +87,48 @@
       margin-bottom: 4px;
     }
 
-    .btn-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 10px;
-    }
+    .btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 
     button {
       border: 1px solid transparent;
       border-radius: 8px;
       padding: 9px 14px;
-      font-size: 0.88rem;
       font-weight: 600;
+      font-size: 0.88rem;
       cursor: pointer;
     }
 
     button:disabled { opacity: 0.5; cursor: not-allowed; }
-    .btn-primary { background: var(--accent); color: #061018; }
-    .btn-success { background: var(--accent-2); color: #05160b; }
-    .btn-secondary { background: var(--panel-2); color: var(--text); border-color: var(--border); }
-    .btn-sm { padding: 6px 10px; font-size: 0.78rem; width: 100%; }
+    .btn-blue { background: var(--accent); color: #05111a; }
+    .btn-green { background: var(--accent-2); color: #05170c; }
+    .btn-dark { background: var(--panel-2); color: var(--text); border-color: var(--border); }
+    .btn-xs { padding: 6px 10px; font-size: 0.78rem; width: 100%; }
 
-    .status { margin-top: 10px; font-size: 0.84rem; color: var(--muted); min-height: 20px; }
+    .status { margin-top: 10px; font-size: 0.83rem; color: var(--muted); }
 
-    .preview-header {
+    .grid-head {
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
       margin-bottom: 14px;
     }
 
-    .count-badge {
+    .badge {
       background: var(--panel-2);
       border: 1px solid var(--border);
       padding: 4px 10px;
       border-radius: 999px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--muted);
     }
 
-    .preview-grid {
+    .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
       gap: 14px;
     }
 
-    .sticker-tile {
+    .tile {
       background: var(--panel-2);
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -159,7 +138,7 @@
       gap: 8px;
     }
 
-    .checkerboard {
+    .checker {
       width: 100%;
       aspect-ratio: 1 / 1;
       border-radius: 8px;
@@ -174,722 +153,340 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      overflow: hidden;
       padding: 8px;
     }
 
-    .checkerboard img { max-width: 100%; max-height: 100%; object-fit: contain; }
-
-    .sticker-label {
-      font-size: 0.82rem;
-      font-weight: 600;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      color: #e2e8f0;
-    }
+    .checker img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .title { font-size: 0.82rem; font-weight: 600; color: #e2e8f0; }
   </style>
 </head>
 <body>
-  <div class="container">
+  <div class="wrap">
     <header>
       <div>
-        <h1>Modern HD Sticker Generator</h1>
-        <p class="subtitle">Modern badges, frame cards & stylized characters • Transparent HD PNG + ZIP</p>
+        <h1>Modern Sticker Studio</h1>
+        <p class="sub">Clean modern emblem cards & badges • Transparent PNG + ZIP export</p>
       </div>
-      <div class="btn-group">
-        <button id="renderBtn" class="btn-primary" type="button">Generate Pack</button>
-        <button id="zipBtn" class="btn-success" type="button" disabled>Download ZIP</button>
+      <div class="btns">
+        <button id="genBtn" class="btn-blue" type="button">Generate</button>
+        <button id="zipBtn" class="btn-green" type="button" disabled>Download ZIP</button>
       </div>
     </header>
 
-    <div class="grid">
-      <div>
-        <div class="card">
-          <div class="row-2">
-            <div>
-              <label for="designStyle">Modern Style</label>
-              <select id="designStyle">
-                <option value="mix" selected>Modern Mix (Badges + Characters)</option>
-                <option value="badges">Modern Badges & Cards Only</option>
-                <option value="characters">Stylized Characters Only</option>
-                <option value="neonPillBadge">Neon Pill Badge</option>
-                <option value="retroBurstTag">Retro Burst Tag</option>
-                <option value="glassFrameCard">Modern Window Card</option>
-                <option value="turboBoltBadge">Turbo Bolt Emblem</option>
-                <option value="vibeCatMascot">Cute Cat Mascot</option>
-                <option value="shadesVibeMascot">Cool Visor Character</option>
-                <option value="starryShockMascot">Starry Shock Character</option>
-                <option value="chillMoonMascot">Chill Vibe Character</option>
-              </select>
-            </div>
-            <div>
-              <label for="batchCount">Batch Count</label>
-              <input id="batchCount" type="number" min="1" max="100" value="8" />
-            </div>
+    <div class="layout">
+      <div class="card">
+        <div class="row-2 field">
+          <div>
+            <label for="styleMode">Sticker Type</label>
+            <select id="styleMode">
+              <option value="all" selected>All 8 Modern Cards</option>
+              <option value="cyberTag">Cyber Tag</option>
+              <option value="novaBadge">Nova Badge</option>
+              <option value="pulseCard">Pulse Card</option>
+              <option value="prismSeal">Prism Seal</option>
+              <option value="voltStamp">Volt Stamp</option>
+              <option value="orbitTag">Orbit Tag</option>
+              <option value="auraCard">Aura Card</option>
+              <option value="zenSeal">Zen Seal</option>
+            </select>
           </div>
-
-          <div class="btn-group">
-            <button class="btn-secondary btn-sm preset-count" data-count="8" type="button">8 Unique</button>
-            <button class="btn-secondary btn-sm preset-count" data-count="16" type="button">16 Pack</button>
-            <button class="btn-secondary btn-sm preset-count" data-count="24" type="button">24 Pack</button>
-          </div>
-
-          <div id="statusText" class="status">Ready.</div>
-        </div>
-
-        <div class="card">
-          <div class="row-2">
-            <div>
-              <label for="sizeSelect">HD Resolution</label>
-              <select id="sizeSelect">
-                <option value="2400">2400 × 2400 px</option>
-                <option value="3000" selected>3000 × 3000 px (POD Ideal)</option>
-                <option value="3600">3600 × 3600 px (Ultra HD)</option>
-              </select>
-            </div>
-            <div>
-              <label for="themeSelect">Color Theme</label>
-              <select id="themeSelect">
-                <option value="modern" selected>Neon Coral & Cyan</option>
-                <option value="violet">Electric Violet & Mint</option>
-                <option value="sunset">Warm Peach & Gold</option>
-                <option value="berry">Berry Pink & Sky</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="row-2">
-            <div>
-              <label for="borderColor">Die-Cut Border</label>
-              <input id="borderColor" type="color" value="#ffffff" />
-            </div>
-            <div>
-              <label for="inkColor">Outline Ink</label>
-              <input id="inkColor" type="color" value="#0f172a" />
-            </div>
-          </div>
-
-          <div class="field">
-            <div class="range-header">
-              <span>Die-Cut Border Thickness</span>
-              <span id="borderVal">34</span>
-            </div>
-            <input id="borderRange" type="range" min="0" max="65" step="1" value="34" />
-          </div>
-
-          <div class="field">
-            <div class="range-header">
-              <span>Sticker Tilt</span>
-              <span id="tiltVal">-3°</span>
-            </div>
-            <input id="tiltRange" type="range" min="-18" max="18" step="1" value="-3" />
+          <div>
+            <label for="countInput">Count (1–40)</label>
+            <input id="countInput" type="number" min="1" max="40" value="8" />
           </div>
         </div>
+
+        <div class="row-2 field">
+          <div>
+            <label for="sizeSelect">Resolution</label>
+            <select id="sizeSelect">
+              <option value="2400">2400 × 2400</option>
+              <option value="3000" selected>3000 × 3000</option>
+            </select>
+          </div>
+          <div>
+            <label for="paletteSelect">Palette</label>
+            <select id="paletteSelect">
+              <option value="cyber" selected>Electric Cyan & Lime</option>
+              <option value="coral">Neon Coral & Gold</option>
+              <option value="violet">Hyper Violet & Sky</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row-2 field">
+          <div>
+            <label for="borderColor">Die-Cut Border</label>
+            <input id="borderColor" type="color" value="#ffffff" />
+          </div>
+          <div>
+            <label for="inkColor">Ink Stroke</label>
+            <input id="inkColor" type="color" value="#090d16" />
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="range-top">
+            <span>Border Size</span>
+            <span id="borderLabel">34</span>
+          </div>
+          <input id="borderRange" type="range" min="0" max="60" value="34" />
+        </div>
+
+        <div class="field">
+          <div class="range-top">
+            <span>Tilt</span>
+            <span id="tiltLabel">-3°</span>
+          </div>
+          <input id="tiltRange" type="range" min="-15" max="15" value="-3" />
+        </div>
+
+        <div id="status" class="status">Ready.</div>
       </div>
 
       <div class="card">
-        <div class="preview-header">
-          <h2>Generated Stickers Preview</h2>
-          <span id="countBadge" class="count-badge">0 stickers</span>
+        <div class="grid-head">
+          <h2>Preview</h2>
+          <span id="badgeCount" class="badge">0 files</span>
         </div>
-        <div id="previewGrid" class="preview-grid"></div>
+        <div id="grid" class="grid"></div>
       </div>
     </div>
   </div>
 
   <script>
-    const MODERN_BADGES = ["neonPillBadge", "retroBurstTag", "glassFrameCard", "turboBoltBadge"];
-    const MODERN_CHARS = ["vibeCatMascot", "shadesVibeMascot", "starryShockMascot", "chillMoonMascot"];
-    const ALL_MODERN = [...MODERN_BADGES, ...MODERN_CHARS];
+    const ITEMS = [
+      { id: "cyberTag", label: "CYBER TAG", tag: "TURBO" },
+      { id: "novaBadge", label: "NOVA BADGE", tag: "NOVA" },
+      { id: "pulseCard", label: "PULSE CARD", tag: "PULSE" },
+      { id: "prismSeal", label: "PRISM SEAL", tag: "PRISM" },
+      { id: "voltStamp", label: "VOLT STAMP", tag: "VOLT" },
+      { id: "orbitTag", label: "ORBIT TAG", tag: "ORBIT" },
+      { id: "auraCard", label: "AURA CARD", tag: "AURA" },
+      { id: "zenSeal", label: "ZEN SEAL", tag: "ZEN" }
+    ];
 
-    const THEMES = {
-      modern: [
-        { primary: "#ff4d6d", secondary: "#00f5d4", dark: "#111827", light: "#ffffff", cheek: "#ff8fa3" },
-        { primary: "#3a86ff", secondary: "#ffbe0b", dark: "#0f172a", light: "#f8fafc", cheek: "#ff9ebb" },
-        { primary: "#8338ec", secondary: "#38bdf8", dark: "#131126", light: "#ffffff", cheek: "#f472b6" },
-        { primary: "#fb5607", secondary: "#a3e635", dark: "#1c130e", light: "#fffbeb", cheek: "#fb7185" }
-      ],
-      violet: [
-        { primary: "#7c3aed", secondary: "#34d399", dark: "#120f24", light: "#ffffff", cheek: "#f472b6" },
-        { primary: "#6366f1", secondary: "#22d3ee", dark: "#0f172a", light: "#f8fafc", cheek: "#e879f9" },
-        { primary: "#a855f7", secondary: "#facc15", dark: "#1b1029", light: "#ffffff", cheek: "#fb7185" },
-        { primary: "#4f46e5", secondary: "#4ade80", dark: "#0e1525", light: "#f0fdf4", cheek: "#f472b6" }
-      ],
-      sunset: [
-        { primary: "#ff6b6b", secondary: "#ffd166", dark: "#1f1418", light: "#ffffff", cheek: "#ff8fab" },
-        { primary: "#f97316", secondary: "#fde047", dark: "#22140b", light: "#fffbeb", cheek: "#fb7185" },
-        { primary: "#ec4899", secondary: "#fbbf24", dark: "#240e1b", light: "#ffffff", cheek: "#fda4af" },
-        { primary: "#ef4444", secondary: "#67e8f9", dark: "#1f1014", light: "#f8fafc", cheek: "#fb7185" }
-      ],
-      berry: [
-        { primary: "#e11d48", secondary: "#38bdf8", dark: "#210c16", light: "#ffffff", cheek: "#fb7185" },
-        { primary: "#db2777", secondary: "#fde047", dark: "#230d1c", light: "#fffbeb", cheek: "#f472b6" },
-        { primary: "#9333ea", secondary: "#2dd4bf", dark: "#190e26", light: "#ffffff", cheek: "#e879f9" },
-        { primary: "#f43f5e", secondary: "#a78bfa", dark: "#220d16", light: "#f8fafc", cheek: "#fda4af" }
-      ]
+    const PALETTES = {
+      cyber: { a: "#00f5d4", b: "#38bdf8", dark: "#0b1220", light: "#ffffff" },
+      coral: { a: "#ff4d6d", b: "#ffd166", dark: "#140d16", light: "#ffffff" },
+      violet: { a: "#8b5cf6", b: "#22d3ee", dark: "#100d24", light: "#ffffff" }
     };
 
-    const designStyleSelect = document.getElementById("designStyle");
-    const batchCountInput = document.getElementById("batchCount");
+    const styleMode = document.getElementById("styleMode");
+    const countInput = document.getElementById("countInput");
     const sizeSelect = document.getElementById("sizeSelect");
-    const themeSelect = document.getElementById("themeSelect");
-    const borderColorInput = document.getElementById("borderColor");
-    const inkColorInput = document.getElementById("inkColor");
+    const paletteSelect = document.getElementById("paletteSelect");
+    const borderColor = document.getElementById("borderColor");
+    const inkColor = document.getElementById("inkColor");
     const borderRange = document.getElementById("borderRange");
     const tiltRange = document.getElementById("tiltRange");
-
-    const borderVal = document.getElementById("borderVal");
-    const tiltVal = document.getElementById("tiltVal");
-    const statusText = document.getElementById("statusText");
-    const countBadge = document.getElementById("countBadge");
-    const previewGrid = document.getElementById("previewGrid");
-    const renderBtn = document.getElementById("renderBtn");
+    const borderLabel = document.getElementById("borderLabel");
+    const tiltLabel = document.getElementById("tiltLabel");
+    const statusEl = document.getElementById("status");
+    const badgeCount = document.getElementById("badgeCount");
+    const gridEl = document.getElementById("grid");
+    const genBtn = document.getElementById("genBtn");
     const zipBtn = document.getElementById("zipBtn");
 
-    let generatedItems = [];
-    let renderToken = 0;
+    let itemsCache = [];
+    let token = 0;
 
-    function updateLabels() {
-      borderVal.textContent = borderRange.value;
-      const deg = Number(tiltRange.value);
-      tiltVal.textContent = (deg > 0 ? "+" + deg : deg) + "°";
+    function syncLabels() {
+      borderLabel.textContent = borderRange.value;
+      const t = Number(tiltRange.value);
+      tiltLabel.textContent = (t > 0 ? "+" + t : t) + "°";
     }
 
-    function pickModernDesign(mode, index) {
-      if (mode === "badges") return MODERN_BADGES[index % MODERN_BADGES.length];
-      if (mode === "characters") return MODERN_CHARS[index % MODERN_CHARS.length];
-      if (mode === "mix") return ALL_MODERN[index % ALL_MODERN.length];
-      return mode;
-    }
-
-    function drawSparkle(ctx, x, y, size, fill, ink, inkW) {
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.beginPath();
-      for (let i = 0; i < 8; i++) {
-        const rad = i % 2 === 0 ? size : size * 0.28;
-        const ang = (i * Math.PI) / 4;
-        const px = Math.cos(ang) * rad;
-        const py = Math.sin(ang) * rad;
-        if (i === 0) ctx.moveTo(px, py);
-        else ctx.lineTo(px, py);
-      }
-      ctx.closePath();
-      ctx.fillStyle = fill;
-      ctx.fill();
-      if (inkW > 0) {
-        ctx.strokeStyle = ink;
-        ctx.lineWidth = inkW * 0.6;
-        ctx.stroke();
-      }
-      ctx.restore();
-    }
-
-    function drawStar(ctx, cx, cy, outerR, innerR, points = 5) {
-      ctx.beginPath();
-      for (let i = 0; i < points * 2; i++) {
-        const rad = i % 2 === 0 ? outerR : innerR;
-        const ang = -Math.PI / 2 + (i * Math.PI) / points;
-        const x = cx + Math.cos(ang) * rad;
-        const y = cy + Math.sin(ang) * rad;
-        if (i === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      }
-      ctx.closePath();
-    }
-
-    function drawModernArtwork(ctx, type, r, pal, ink, cycle) {
-      const inkW = Math.max(4, r * 0.05);
+    function drawEmblem(ctx, item, r, pal, ink) {
+      const w = Math.max(5, r * 0.055);
       ctx.lineJoin = "round";
       ctx.lineCap = "round";
 
       const grad = ctx.createLinearGradient(-r, -r, r, r);
-      grad.addColorStop(0, pal.primary);
-      grad.addColorStop(1, pal.secondary);
+      grad.addColorStop(0, pal.a);
+      grad.addColorStop(1, pal.b);
 
-      if (type === "neonPillBadge") {
-        // Modern capsule pill badge
-        ctx.fillStyle = pal.dark;
-        ctx.strokeStyle = ink;
-        ctx.lineWidth = inkW;
-        ctx.beginPath();
-        ctx.roundRect(-r * 0.94, -r * 0.56, r * 1.88, r * 1.12, r * 0.56);
-        ctx.fill();
-        ctx.stroke();
+      // Outer modern card
+      ctx.fillStyle = pal.dark;
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = w;
+      ctx.beginPath();
+      ctx.roundRect(-r * 0.88, -r * 0.72, r * 1.76, r * 1.44, r * 0.28);
+      ctx.fill();
+      ctx.stroke();
 
-        // Inner gradient trim ring
-        ctx.strokeStyle = grad;
-        ctx.lineWidth = r * 0.08;
-        ctx.beginPath();
-        ctx.roundRect(-r * 0.8, -r * 0.42, r * 1.6, r * 0.84, r * 0.42);
-        ctx.stroke();
+      // Inner gradient trim
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = r * 0.065;
+      ctx.beginPath();
+      ctx.roundRect(-r * 0.74, -r * 0.58, r * 1.48, r * 1.16, r * 0.2);
+      ctx.stroke();
 
-        // Center star + side dots
-        drawStar(ctx, 0, 0, r * 0.28, r * 0.12, 5);
-        ctx.fillStyle = pal.secondary;
-        ctx.fill();
-        ctx.strokeStyle = ink;
-        ctx.lineWidth = inkW * 0.65;
-        ctx.stroke();
+      // Top accent bar
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.roundRect(-r * 0.54, -r * 0.42, r * 1.08, r * 0.16, r * 0.08);
+      ctx.fill();
 
-        ctx.fillStyle = pal.primary;
-        ctx.beginPath();
-        ctx.arc(-r * 0.46, 0, r * 0.08, 0, Math.PI * 2);
-        ctx.arc(r * 0.46, 0, r * 0.08, 0, Math.PI * 2);
-        ctx.fill();
+      // Center geometric mark
+      ctx.fillStyle = pal.light;
+      ctx.beginPath();
+      ctx.arc(0, r * 0.02, r * 0.22, 0, Math.PI * 2);
+      ctx.fill();
 
-        drawSparkle(ctx, r * 0.84, -r * 0.58, r * 0.16, pal.secondary, ink, inkW);
-      } else if (type === "retroBurstTag") {
-        // Bold 10-point modern burst emblem
-        const points = 10;
-        ctx.beginPath();
-        for (let i = 0; i < points * 2; i++) {
-          const rad = i % 2 === 0 ? r * 0.92 : r * 0.72;
-          const ang = (i * Math.PI) / points;
-          const x = Math.cos(ang) * rad;
-          const y = Math.sin(ang) * rad;
-          if (i === 0) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
-        }
-        ctx.closePath();
-        ctx.fillStyle = grad;
-        ctx.fill();
-        ctx.strokeStyle = ink;
-        ctx.lineWidth = inkW;
-        ctx.stroke();
+      ctx.fillStyle = pal.dark;
+      ctx.beginPath();
+      ctx.arc(0, r * 0.02, r * 0.1, 0, Math.PI * 2);
+      ctx.fill();
 
-        // Inner dark medallion
-        ctx.beginPath();
-        ctx.arc(0, 0, r * 0.48, 0, Math.PI * 2);
-        ctx.fillStyle = pal.dark;
-        ctx.fill();
-        ctx.lineWidth = inkW * 0.75;
-        ctx.stroke();
+      // Bottom label pill
+      ctx.fillStyle = pal.a;
+      ctx.beginPath();
+      ctx.roundRect(-r * 0.52, r * 0.32, r * 1.04, r * 0.2, r * 0.1);
+      ctx.fill();
 
-        drawStar(ctx, 0, 0, r * 0.26, r * 0.11, 4);
-        ctx.fillStyle = pal.light;
-        ctx.fill();
-
-        drawSparkle(ctx, -r * 0.82, -r * 0.65, r * 0.15, pal.light, ink, inkW);
-      } else if (type === "glassFrameCard") {
-        // Modern UI/Sticker window frame
-        ctx.fillStyle = grad;
-        ctx.strokeStyle = ink;
-        ctx.lineWidth = inkW;
-        ctx.beginPath();
-        ctx.roundRect(-r * 0.86, -r * 0.78, r * 1.72, r * 1.56, r * 0.24);
-        ctx.fill();
-        ctx.stroke();
-
-        // Top bar strip
-        ctx.fillStyle = pal.dark;
-        ctx.beginPath();
-        ctx.roundRect(-r * 0.86, -r * 0.78, r * 1.72, r * 0.34, [r * 0.24, r * 0.24, 0, 0]);
-        ctx.fill();
-        ctx.stroke();
-
-        // Three window dots
-        [pal.primary, pal.secondary, pal.light].forEach((c, idx) => {
-          ctx.fillStyle = c;
-          ctx.beginPath();
-          ctx.arc(-r * 0.56 + idx * r * 0.22, -r * 0.61, r * 0.065, 0, Math.PI * 2);
-          ctx.fill();
-        });
-
-        // Inner content box + emblem
-        ctx.fillStyle = pal.dark;
-        ctx.beginPath();
-        ctx.roundRect(-r * 0.64, -r * 0.28, r * 1.28, r * 0.86, r * 0.16);
-        ctx.fill();
-        ctx.lineWidth = inkW * 0.7;
-        ctx.stroke();
-
-        drawStar(ctx, 0, r * 0.15, r * 0.28, r * 0.12, 5);
-        ctx.fillStyle = pal.secondary;
-        ctx.fill();
-        ctx.stroke();
-
-        drawSparkle(ctx, r * 0.84, -r * 0.72, r * 0.16, pal.secondary, ink, inkW);
-      } else if (type === "turboBoltBadge") {
-        // Sleek modern emblem with lightning & energy lines
-        ctx.save();
-        ctx.rotate(-0.14);
-        ctx.beginPath();
-        ctx.arc(0, 0, r * 0.82, 0, Math.PI * 2);
-        ctx.fillStyle = pal.dark;
-        ctx.fill();
-        ctx.strokeStyle = ink;
-        ctx.lineWidth = inkW;
-        ctx.stroke();
-
-        ctx.beginPath();
-        ctx.arc(0, 0, r * 0.66, 0, Math.PI * 2);
-        ctx.strokeStyle = grad;
-        ctx.lineWidth = r * 0.09;
-        ctx.stroke();
-
-        // Bold lightning bolt
-        ctx.beginPath();
-        ctx.moveTo(r * 0.14, -r * 0.52);
-        ctx.lineTo(-r * 0.36, r * 0.04);
-        ctx.lineTo(-r * 0.02, r * 0.04);
-        ctx.lineTo(-r * 0.16, r * 0.52);
-        ctx.lineTo(r * 0.36, -r * 0.05);
-        ctx.lineTo(r * 0.02, -r * 0.05);
-        ctx.closePath();
-        ctx.fillStyle = pal.secondary;
-        ctx.fill();
-        ctx.strokeStyle = ink;
-        ctx.lineWidth = inkW * 0.8;
-        ctx.stroke();
-        ctx.restore();
-
-        drawSparkle(ctx, r * 0.82, -r * 0.66, r * 0.17, pal.primary, ink, inkW);
-      } else if (type === "vibeCatMascot") {
-        // Modern cute cat ears + face
-        ctx.fillStyle = grad;
-        ctx.strokeStyle = ink;
-        ctx.lineWidth = inkW;
-
-        // Left & right cat ears
-        ctx.beginPath();
-        ctx.moveTo(-r * 0.68, -r * 0.32);
-        ctx.lineTo(-r * 0.78, -r * 0.92);
-        ctx.lineTo(-r * 0.24, -r * 0.68);
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-
-        ctx.beginPath();
-        ctx.moveTo(r * 0.68, -r * 0.32);
-        ctx.lineTo(r * 0.78, -r * 0.92);
-        ctx.lineTo(r * 0.24, -r * 0.68);
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-
-        // Rounded cat head
-        ctx.beginPath();
-        ctx.arc(0, r * 0.06, r * 0.76, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-
-        // Cheeks
-        ctx.fillStyle = pal.cheek;
-        ctx.beginPath();
-        ctx.ellipse(-r * 0.44, r * 0.22, r * 0.13, r * 0.08, 0, 0, Math.PI * 2);
-        ctx.ellipse(r * 0.44, r * 0.22, r * 0.13, r * 0.08, 0, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Eyes with catchlights
-        [-r * 0.26, r * 0.26].forEach((ex) => {
-          ctx.beginPath();
-          ctx.arc(ex, -r * 0.04, r * 0.14, 0, Math.PI * 2);
-          ctx.fillStyle = pal.dark;
-          ctx.fill();
-          ctx.beginPath();
-          ctx.arc(ex - r * 0.04, -r * 0.08, r * 0.045, 0, Math.PI * 2);
-          ctx.fillStyle = pal.light;
-          ctx.fill();
-        });
-
-        // Cat smile
-        ctx.strokeStyle = ink;
-        ctx.lineWidth = inkW * 0.75;
-        ctx.beginPath();
-        ctx.arc(-r * 0.08, r * 0.18, r * 0.09, 0.1 * Math.PI, 0.9 * Math.PI);
-        ctx.arc(r * 0.08, r * 0.18, r * 0.09, 0.1 * Math.PI, 0.9 * Math.PI);
-        ctx.stroke();
-
-        drawSparkle(ctx, r * 0.84, -r * 0.66, r * 0.15, pal.secondary, ink, inkW);
-      } else {
-        // Modernized expressive characters: shadesVibeMascot, starryShockMascot, chillMoonMascot
-        ctx.beginPath();
-        ctx.arc(0, 0, r * 0.8, 0, Math.PI * 2);
-        ctx.fillStyle = grad;
-        ctx.fill();
-        ctx.strokeStyle = ink;
-        ctx.lineWidth = inkW;
-        ctx.stroke();
-
-        // Glossy top-left highlight
-        ctx.strokeStyle = pal.light;
-        ctx.lineWidth = r * 0.065;
-        ctx.beginPath();
-        ctx.arc(0, 0, r * 0.66, Math.PI * 1.15, Math.PI * 1.62);
-        ctx.stroke();
-
-        // Cheeks
-        ctx.fillStyle = pal.cheek;
-        ctx.beginPath();
-        ctx.ellipse(-r * 0.44, r * 0.16, r * 0.13, r * 0.085, 0, 0, Math.PI * 2);
-        ctx.ellipse(r * 0.44, r * 0.16, r * 0.13, r * 0.085, 0, 0, Math.PI * 2);
-        ctx.fill();
-
-        if (type === "shadesVibeMascot") {
-          ctx.fillStyle = pal.dark;
-          ctx.strokeStyle = ink;
-          ctx.lineWidth = inkW * 0.75;
-          ctx.beginPath();
-          ctx.roundRect(-r * 0.6, -r * 0.28, r * 0.52, r * 0.28, r * 0.08);
-          ctx.roundRect(r * 0.08, -r * 0.28, r * 0.52, r * 0.28, r * 0.08);
-          ctx.fill();
-          ctx.stroke();
-          ctx.fillRect(-r * 0.08, -r * 0.21, r * 0.16, r * 0.08);
-
-          ctx.strokeStyle = pal.secondary;
-          ctx.lineWidth = r * 0.04;
-          ctx.beginPath();
-          ctx.moveTo(-r * 0.46, -r * 0.22);
-          ctx.lineTo(-r * 0.28, -r * 0.06);
-          ctx.moveTo(r * 0.2, -r * 0.22);
-          ctx.lineTo(r * 0.38, -r * 0.06);
-          ctx.stroke();
-
-          ctx.strokeStyle = ink;
-          ctx.lineWidth = inkW * 0.8;
-          ctx.beginPath();
-          ctx.arc(0, r * 0.22, r * 0.26, 0.15 * Math.PI, 0.8 * Math.PI);
-          ctx.stroke();
-
-          drawSparkle(ctx, r * 0.82, -r * 0.66, r * 0.16, pal.secondary, ink, inkW);
-        } else if (type === "starryShockMascot") {
-          [-r * 0.26, r * 0.26].forEach((ex) => {
-            ctx.beginPath();
-            ctx.arc(ex, -r * 0.14, r * 0.16, 0, Math.PI * 2);
-            ctx.fillStyle = pal.light;
-            ctx.fill();
-            ctx.strokeStyle = ink;
-            ctx.lineWidth = inkW * 0.7;
-            ctx.stroke();
-
-            ctx.beginPath();
-            ctx.arc(ex, -r * 0.14, r * 0.065, 0, Math.PI * 2);
-            ctx.fillStyle = pal.dark;
-            ctx.fill();
-          });
-
-          ctx.beginPath();
-          ctx.ellipse(0, r * 0.28, r * 0.16, r * 0.21, 0, 0, Math.PI * 2);
-          ctx.fillStyle = pal.dark;
-          ctx.fill();
-          ctx.strokeStyle = ink;
-          ctx.lineWidth = inkW * 0.7;
-          ctx.stroke();
-
-          drawSparkle(ctx, r * 0.82, -r * 0.62, r * 0.18, pal.secondary, ink, inkW);
-        } else {
-          ctx.strokeStyle = ink;
-          ctx.lineWidth = inkW * 0.8;
-          ctx.beginPath();
-          ctx.arc(-r * 0.26, -r * 0.1, r * 0.15, Math.PI * 1.1, Math.PI * 1.9);
-          ctx.stroke();
-          ctx.beginPath();
-          ctx.arc(r * 0.26, -r * 0.1, r * 0.15, Math.PI * 1.1, Math.PI * 1.9);
-          ctx.stroke();
-
-          ctx.beginPath();
-          ctx.arc(0, r * 0.16, r * 0.22, 0.15 * Math.PI, 0.85 * Math.PI);
-          ctx.stroke();
-
-          drawSparkle(ctx, r * 0.8, -r * 0.68, r * 0.16, pal.secondary, ink, inkW);
-        }
-      }
-
-      if (cycle > 0) {
-        drawSparkle(ctx, -r * 0.78, r * 0.72, r * (0.12 + (cycle % 3) * 0.03), pal.secondary, ink, inkW);
-      }
+      ctx.fillStyle = pal.dark;
+      ctx.font = `800 ${Math.round(r * 0.13)}px system-ui, sans-serif`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(item.tag, 0, r * 0.425);
     }
 
-    async function renderStickerItem(index, options) {
-      const size = options.size;
+    async function makeSticker(index, opts) {
+      const size = opts.size;
       const canvas = document.createElement("canvas");
       canvas.width = size;
       canvas.height = size;
       const ctx = canvas.getContext("2d");
-      ctx.clearRect(0, 0, size, size);
 
-      const type = pickModernDesign(options.designStyle, index);
-      const cycle = Math.floor(index / ALL_MODERN.length);
-      const themeList = THEMES[options.theme] || THEMES.modern;
-      const pal = themeList[(index + cycle) % themeList.length];
+      const item = styleMode.value === "all"
+        ? ITEMS[index % ITEMS.length]
+        : (ITEMS.find((x) => x.id === styleMode.value) || ITEMS[0]);
 
-      const radius = size * 0.35;
-      const tiltRad = ((options.tilt + ((index % 5) - 2) * 1.5) * Math.PI) / 180;
-      const borderPx = options.border * (size / 3000) * 2.4;
+      const pal = PALETTES[opts.palette] || PALETTES.cyber;
+      const r = size * 0.35;
+      const rad = ((opts.tilt + ((index % 3) - 1) * 1.2) * Math.PI) / 180;
+      const borderPx = opts.border * (size / 3000) * 2.4;
 
-      const offscreen = document.createElement("canvas");
-      offscreen.width = size;
-      offscreen.height = size;
-      const octx = offscreen.getContext("2d");
-
-      octx.save();
-      octx.translate(size / 2, size / 2);
-      octx.rotate(tiltRad);
-      drawModernArtwork(octx, type, radius, pal, options.inkColor, cycle);
-      octx.restore();
-
-      ctx.save();
-      ctx.shadowColor = "rgba(0, 0, 0, 0.45)";
-      ctx.shadowBlur = size * 0.015;
-      ctx.shadowOffsetX = 0;
-      ctx.shadowOffsetY = size * 0.01;
+      const art = document.createElement("canvas");
+      art.width = size;
+      art.height = size;
+      const actx = art.getContext("2d");
+      actx.save();
+      actx.translate(size / 2, size / 2);
+      actx.rotate(rad);
+      drawEmblem(actx, item, r, pal, opts.ink);
+      actx.restore();
 
       if (borderPx > 0) {
-        const bCanvas = document.createElement("canvas");
-        bCanvas.width = size;
-        bCanvas.height = size;
-        const bctx = bCanvas.getContext("2d");
-        const steps = 28;
-        for (let s = 0; s < steps; s++) {
-          const ang = (s * Math.PI * 2) / steps;
-          bctx.drawImage(offscreen, Math.cos(ang) * borderPx, Math.sin(ang) * borderPx);
+        const b = document.createElement("canvas");
+        b.width = size;
+        b.height = size;
+        const bctx = b.getContext("2d");
+        for (let i = 0; i < 24; i++) {
+          const a = (i * Math.PI * 2) / 24;
+          bctx.drawImage(art, Math.cos(a) * borderPx, Math.sin(a) * borderPx);
         }
         bctx.globalCompositeOperation = "source-in";
-        bctx.fillStyle = options.borderColor;
+        bctx.fillStyle = opts.borderColor;
         bctx.fillRect(0, 0, size, size);
-        ctx.drawImage(bCanvas, 0, 0);
+        ctx.drawImage(b, 0, 0);
       }
 
-      ctx.shadowColor = "transparent";
-      ctx.drawImage(offscreen, 0, 0);
-      ctx.restore();
+      ctx.drawImage(art, 0, 0);
 
-      const label = `${index + 1}. ${type.replace(/([A-Z])/g, " $1").trim().toUpperCase()}`;
-
-      return new Promise((resolve) => {
+      const name = `${String(index + 1).padStart(2, "0")}-${item.id}.png`;
+      return new Promise((res) => {
         canvas.toBlob((blob) => {
-          resolve({
-            name: `${String(index + 1).padStart(3, "0")}-${type}.png`,
-            title: label,
-            blob,
-            dataUrl: canvas.toDataURL("image/png")
-          });
+          res({ name, title: `${index + 1}. ${item.label}`, blob, url: canvas.toDataURL("image/png") });
         }, "image/png");
       });
     }
 
-    function triggerDownload(item) {
-      const a = document.createElement("a");
-      a.href = item.dataUrl;
-      a.download = item.name;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-    }
-
-    async function runPack() {
-      const token = ++renderToken;
-      const count = Math.max(1, Math.min(100, Number(batchCountInput.value) || 8));
-
-      const options = {
-        designStyle: designStyleSelect.value,
+    async function renderAll() {
+      const myToken = ++token;
+      const count = Math.max(1, Math.min(40, Number(countInput.value) || 8));
+      const opts = {
         size: Number(sizeSelect.value),
-        theme: themeSelect.value,
-        borderColor: borderColorInput.value,
-        inkColor: inkColorInput.value,
+        palette: paletteSelect.value,
+        borderColor: borderColor.value,
+        ink: inkColor.value,
         border: Number(borderRange.value),
         tilt: Number(tiltRange.value)
       };
 
-      previewGrid.innerHTML = "";
-      generatedItems = [];
-      countBadge.textContent = "0 stickers";
+      gridEl.innerHTML = "";
+      itemsCache = [];
+      badgeCount.textContent = "0 files";
       zipBtn.disabled = true;
-      renderBtn.disabled = true;
-      statusText.textContent = `Generating ${count} modern HD stickers (${options.size}×${options.size}px)...`;
+      genBtn.disabled = true;
+      statusEl.textContent = `Generating ${count} stickers...`;
 
       for (let i = 0; i < count; i++) {
-        if (token !== renderToken) return;
-        const item = await renderStickerItem(i, options);
-        if (token !== renderToken) return;
-
-        generatedItems.push(item);
+        if (myToken !== token) return;
+        const data = await makeSticker(i, opts);
+        if (myToken !== token) return;
+        itemsCache.push(data);
 
         const tile = document.createElement("div");
-        tile.className = "sticker-tile";
+        tile.className = "tile";
 
         const box = document.createElement("div");
-        box.className = "checkerboard";
-
+        box.className = "checker";
         const img = document.createElement("img");
-        img.src = item.dataUrl;
-        img.alt = item.title;
+        img.src = data.url;
+        img.alt = data.title;
         box.appendChild(img);
 
-        const label = document.createElement("div");
-        label.className = "sticker-label";
-        label.textContent = item.title;
+        const title = document.createElement("div");
+        title.className = "title";
+        title.textContent = data.title;
 
-        const dlBtn = document.createElement("button");
-        dlBtn.type = "button";
-        dlBtn.className = "btn-secondary btn-sm";
-        dlBtn.textContent = "Download PNG";
-        dlBtn.addEventListener("click", () => triggerDownload(item));
+        const dl = document.createElement("button");
+        dl.type = "button";
+        dl.className = "btn-dark btn-xs";
+        dl.textContent = "Download PNG";
+        dl.addEventListener("click", () => {
+          const a = document.createElement("a");
+          a.href = data.url;
+          a.download = data.name;
+          a.click();
+        });
 
-        tile.appendChild(box);
-        tile.appendChild(label);
-        tile.appendChild(dlBtn);
-        previewGrid.appendChild(tile);
-
-        countBadge.textContent = `${generatedItems.length} sticker${generatedItems.length > 1 ? "s" : ""}`;
+        tile.append(box, title, dl);
+        gridEl.appendChild(tile);
+        badgeCount.textContent = `${itemsCache.length} files`;
       }
 
-      statusText.textContent = `${generatedItems.length} modern HD PNGs ready.`;
-      zipBtn.disabled = generatedItems.length === 0;
-      renderBtn.disabled = false;
+      statusEl.textContent = `${itemsCache.length} PNGs ready.`;
+      zipBtn.disabled = itemsCache.length === 0;
+      genBtn.disabled = false;
     }
 
-    async function downloadZip() {
-      if (!generatedItems.length || typeof JSZip === "undefined") return;
+    async function exportZip() {
+      if (!itemsCache.length || typeof JSZip === "undefined") return;
       zipBtn.disabled = true;
-      statusText.textContent = "Creating ZIP...";
-      try {
-        const zip = new JSZip();
-        for (const item of generatedItems) {
-          zip.file(item.name, item.blob);
-        }
-        const blob = await zip.generateAsync({ type: "blob" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = `modern-stickers-${generatedItems.length}.zip`;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-        statusText.textContent = `ZIP downloaded (${generatedItems.length} PNGs).`;
-      } catch (e) {
-        statusText.textContent = "ZIP export failed.";
-      } finally {
-        zipBtn.disabled = false;
-      }
+      statusEl.textContent = "Building ZIP...";
+      const zip = new JSZip();
+      for (const item of itemsCache) zip.file(item.name, item.blob);
+      const blob = await zip.generateAsync({ type: "blob" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `modern-stickers-${itemsCache.length}.zip`;
+      a.click();
+      URL.revokeObjectURL(url);
+      statusEl.textContent = "ZIP downloaded.";
+      zipBtn.disabled = false;
     }
 
-    document.querySelectorAll(".preset-count").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        batchCountInput.value = btn.dataset.count;
-        runPack();
-      });
-    });
+    [borderRange, tiltRange].forEach((el) => el.addEventListener("input", () => { syncLabels(); renderAll(); }));
+    [styleMode, countInput, sizeSelect, paletteSelect, borderColor, inkColor].forEach((el) => el.addEventListener("change", renderAll));
+    genBtn.addEventListener("click", renderAll);
+    zipBtn.addEventListener("click", exportZip);
 
-    [borderRange, tiltRange].forEach((el) => {
-      el.addEventListener("input", () => {
-        updateLabels();
-        runPack();
-      });
-    });
-
-    [designStyleSelect, batchCountInput, sizeSelect, themeSelect, borderColorInput, inkColorInput].forEach((el) => {
-      el.addEventListener("change", runPack);
-    });
-
-    renderBtn.addEventListener("click", runPack);
-    zipBtn.addEventListener("click", downloadZip);
-
-    updateLabels();
-    runPack();
+    syncLabels();
+    renderAll();
   </script>
 </body>
 </html>
