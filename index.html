@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HD Design Badge & Mascot Sticker Generator</title>
+  <title>Modern HD Sticker Generator</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
   <style>
     :root {
@@ -194,8 +194,8 @@
   <div class="container">
     <header>
       <div>
-        <h1>HD Design Badge & Mascot Sticker Generator</h1>
-        <p class="subtitle">Layered badge compositions, banner crests & expressive character faces • HD PNG + ZIP</p>
+        <h1>Modern HD Sticker Generator</h1>
+        <p class="subtitle">Modern badges, frame cards & stylized characters • Transparent HD PNG + ZIP</p>
       </div>
       <div class="btn-group">
         <button id="renderBtn" class="btn-primary" type="button">Generate Pack</button>
@@ -208,19 +208,19 @@
         <div class="card">
           <div class="row-2">
             <div>
-              <label for="designStyle">Design Style</label>
+              <label for="designStyle">Modern Style</label>
               <select id="designStyle">
-                <option value="mix" selected>Full Design Mix (Badges + Mascots)</option>
-                <option value="badges">Design Badges & Crests Only</option>
-                <option value="mascots">Expressive Mascots Only</option>
-                <option value="arcadeBadge">Arcade Screen Badge</option>
-                <option value="ribbonCrest">Ribbon Banner Crest</option>
-                <option value="boltEmblem">Twin Bolt Emblem</option>
-                <option value="flameHeart">Flame Heart Sticker</option>
-                <option value="hypeMascot">Hype Mascot</option>
-                <option value="coolMascot">Cool Visor Mascot</option>
-                <option value="shockMascot">Shocked Mascot</option>
-                <option value="cozyMascot">Cozy Mascot</option>
+                <option value="mix" selected>Modern Mix (Badges + Characters)</option>
+                <option value="badges">Modern Badges & Cards Only</option>
+                <option value="characters">Stylized Characters Only</option>
+                <option value="neonPillBadge">Neon Pill Badge</option>
+                <option value="retroBurstTag">Retro Burst Tag</option>
+                <option value="glassFrameCard">Modern Window Card</option>
+                <option value="turboBoltBadge">Turbo Bolt Emblem</option>
+                <option value="vibeCatMascot">Cute Cat Mascot</option>
+                <option value="shadesVibeMascot">Cool Visor Character</option>
+                <option value="starryShockMascot">Starry Shock Character</option>
+                <option value="chillMoonMascot">Chill Vibe Character</option>
               </select>
             </div>
             <div>
@@ -251,10 +251,10 @@
             <div>
               <label for="themeSelect">Color Theme</label>
               <select id="themeSelect">
-                <option value="pop" selected>Pop Coral & Gold</option>
-                <option value="cyber">Electric Cyan & Violet</option>
-                <option value="retro">Retro Mint & Amber</option>
-                <option value="berry">Berry Rose & Cream</option>
+                <option value="modern" selected>Neon Coral & Cyan</option>
+                <option value="violet">Electric Violet & Mint</option>
+                <option value="sunset">Warm Peach & Gold</option>
+                <option value="berry">Berry Pink & Sky</option>
               </select>
             </div>
           </div>
@@ -265,7 +265,7 @@
               <input id="borderColor" type="color" value="#ffffff" />
             </div>
             <div>
-              <label for="inkColor">Comic Ink Outline</label>
+              <label for="inkColor">Outline Ink</label>
               <input id="inkColor" type="color" value="#0f172a" />
             </div>
           </div>
@@ -273,17 +273,17 @@
           <div class="field">
             <div class="range-header">
               <span>Die-Cut Border Thickness</span>
-              <span id="borderVal">32</span>
+              <span id="borderVal">34</span>
             </div>
-            <input id="borderRange" type="range" min="0" max="65" step="1" value="32" />
+            <input id="borderRange" type="range" min="0" max="65" step="1" value="34" />
           </div>
 
           <div class="field">
             <div class="range-header">
               <span>Sticker Tilt</span>
-              <span id="tiltVal">-4°</span>
+              <span id="tiltVal">-3°</span>
             </div>
-            <input id="tiltRange" type="range" min="-18" max="18" step="1" value="-4" />
+            <input id="tiltRange" type="range" min="-18" max="18" step="1" value="-3" />
           </div>
         </div>
       </div>
@@ -299,34 +299,34 @@
   </div>
 
   <script>
-    const BADGE_DESIGNS = ["arcadeBadge", "ribbonCrest", "boltEmblem", "flameHeart"];
-    const MASCOT_DESIGNS = ["hypeMascot", "coolMascot", "shockMascot", "cozyMascot"];
-    const ALL_DESIGNS = [...BADGE_DESIGNS, ...MASCOT_DESIGNS];
+    const MODERN_BADGES = ["neonPillBadge", "retroBurstTag", "glassFrameCard", "turboBoltBadge"];
+    const MODERN_CHARS = ["vibeCatMascot", "shadesVibeMascot", "starryShockMascot", "chillMoonMascot"];
+    const ALL_MODERN = [...MODERN_BADGES, ...MODERN_CHARS];
 
     const THEMES = {
-      pop: [
-        { primary: "#ff3b6b", secondary: "#ffd166", panel: "#172033", highlight: "#fff9eb", cheek: "#ff758f" },
-        { primary: "#00b4d8", secondary: "#ffbe0b", panel: "#102336", highlight: "#f0f9ff", cheek: "#ff8fab" },
-        { primary: "#8338ec", secondary: "#06d6a0", panel: "#1d1536", highlight: "#faf5ff", cheek: "#f15bb5" },
-        { primary: "#fb5607", secondary: "#ffe66d", panel: "#261712", highlight: "#fff7ed", cheek: "#ff758f" }
+      modern: [
+        { primary: "#ff4d6d", secondary: "#00f5d4", dark: "#111827", light: "#ffffff", cheek: "#ff8fa3" },
+        { primary: "#3a86ff", secondary: "#ffbe0b", dark: "#0f172a", light: "#f8fafc", cheek: "#ff9ebb" },
+        { primary: "#8338ec", secondary: "#38bdf8", dark: "#131126", light: "#ffffff", cheek: "#f472b6" },
+        { primary: "#fb5607", secondary: "#a3e635", dark: "#1c130e", light: "#fffbeb", cheek: "#fb7185" }
       ],
-      cyber: [
-        { primary: "#06b6d4", secondary: "#e879f9", panel: "#0d1526", highlight: "#ecfeff", cheek: "#f472b6" },
-        { primary: "#7c3aed", secondary: "#22d3ee", panel: "#14102b", highlight: "#f5f3ff", cheek: "#e879f9" },
-        { primary: "#10b981", secondary: "#38bdf8", panel: "#0a221d", highlight: "#ecfdf5", cheek: "#4ade80" },
-        { primary: "#ec4899", secondary: "#facc15", panel: "#260d1b", highlight: "#fdf2f8", cheek: "#fb7185" }
+      violet: [
+        { primary: "#7c3aed", secondary: "#34d399", dark: "#120f24", light: "#ffffff", cheek: "#f472b6" },
+        { primary: "#6366f1", secondary: "#22d3ee", dark: "#0f172a", light: "#f8fafc", cheek: "#e879f9" },
+        { primary: "#a855f7", secondary: "#facc15", dark: "#1b1029", light: "#ffffff", cheek: "#fb7185" },
+        { primary: "#4f46e5", secondary: "#4ade80", dark: "#0e1525", light: "#f0fdf4", cheek: "#f472b6" }
       ],
-      retro: [
-        { primary: "#14b8a6", secondary: "#fbbf24", panel: "#102624", highlight: "#f0fdfa", cheek: "#fb7185" },
-        { primary: "#f97316", secondary: "#fde047", panel: "#26170e", highlight: "#fff7ed", cheek: "#fb7185" },
-        { primary: "#ef4444", secondary: "#67e8f9", panel: "#261114", highlight: "#fef2f2", cheek: "#fda4af" },
-        { primary: "#6366f1", secondary: "#fde68a", panel: "#161833", highlight: "#eef2ff", cheek: "#f472b6" }
+      sunset: [
+        { primary: "#ff6b6b", secondary: "#ffd166", dark: "#1f1418", light: "#ffffff", cheek: "#ff8fab" },
+        { primary: "#f97316", secondary: "#fde047", dark: "#22140b", light: "#fffbeb", cheek: "#fb7185" },
+        { primary: "#ec4899", secondary: "#fbbf24", dark: "#240e1b", light: "#ffffff", cheek: "#fda4af" },
+        { primary: "#ef4444", secondary: "#67e8f9", dark: "#1f1014", light: "#f8fafc", cheek: "#fb7185" }
       ],
       berry: [
-        { primary: "#e11d48", secondary: "#fde047", panel: "#260f19", highlight: "#fff1f2", cheek: "#fb7185" },
-        { primary: "#9333ea", secondary: "#fdba74", panel: "#1e102b", highlight: "#faf5ff", cheek: "#e879f9" },
-        { primary: "#db2777", secondary: "#67e8f9", panel: "#260e1d", highlight: "#fdf2f8", cheek: "#f472b6" },
-        { primary: "#ea580c", secondary: "#fef08a", panel: "#26150c", highlight: "#fff7ed", cheek: "#fb7185" }
+        { primary: "#e11d48", secondary: "#38bdf8", dark: "#210c16", light: "#ffffff", cheek: "#fb7185" },
+        { primary: "#db2777", secondary: "#fde047", dark: "#230d1c", light: "#fffbeb", cheek: "#f472b6" },
+        { primary: "#9333ea", secondary: "#2dd4bf", dark: "#190e26", light: "#ffffff", cheek: "#e879f9" },
+        { primary: "#f43f5e", secondary: "#a78bfa", dark: "#220d16", light: "#f8fafc", cheek: "#fda4af" }
       ]
     };
 
@@ -356,10 +356,10 @@
       tiltVal.textContent = (deg > 0 ? "+" + deg : deg) + "°";
     }
 
-    function pickDesign(mode, index) {
-      if (mode === "badges") return BADGE_DESIGNS[index % BADGE_DESIGNS.length];
-      if (mode === "mascots") return MASCOT_DESIGNS[index % MASCOT_DESIGNS.length];
-      if (mode === "mix") return ALL_DESIGNS[index % ALL_DESIGNS.length];
+    function pickModernDesign(mode, index) {
+      if (mode === "badges") return MODERN_BADGES[index % MODERN_BADGES.length];
+      if (mode === "characters") return MODERN_CHARS[index % MODERN_CHARS.length];
+      if (mode === "mix") return ALL_MODERN[index % ALL_MODERN.length];
       return mode;
     }
 
@@ -368,7 +368,7 @@
       ctx.translate(x, y);
       ctx.beginPath();
       for (let i = 0; i < 8; i++) {
-        const rad = i % 2 === 0 ? size : size * 0.3;
+        const rad = i % 2 === 0 ? size : size * 0.28;
         const ang = (i * Math.PI) / 4;
         const px = Math.cos(ang) * rad;
         const py = Math.sin(ang) * rad;
@@ -380,7 +380,7 @@
       ctx.fill();
       if (inkW > 0) {
         ctx.strokeStyle = ink;
-        ctx.lineWidth = inkW * 0.65;
+        ctx.lineWidth = inkW * 0.6;
         ctx.stroke();
       }
       ctx.restore();
@@ -399,8 +399,8 @@
       ctx.closePath();
     }
 
-    function drawDesignArtwork(ctx, type, r, pal, ink, cycle) {
-      const inkW = Math.max(4, r * 0.055);
+    function drawModernArtwork(ctx, type, r, pal, ink, cycle) {
+      const inkW = Math.max(4, r * 0.05);
       ctx.lineJoin = "round";
       ctx.lineCap = "round";
 
@@ -408,261 +408,257 @@
       grad.addColorStop(0, pal.primary);
       grad.addColorStop(1, pal.secondary);
 
-      if (type === "arcadeBadge") {
-        // Layer 1: Outer rounded badge frame
-        ctx.fillStyle = grad;
+      if (type === "neonPillBadge") {
+        // Modern capsule pill badge
+        ctx.fillStyle = pal.dark;
         ctx.strokeStyle = ink;
         ctx.lineWidth = inkW;
         ctx.beginPath();
-        ctx.roundRect(-r * 0.88, -r * 0.78, r * 1.76, r * 1.56, r * 0.34);
+        ctx.roundRect(-r * 0.94, -r * 0.56, r * 1.88, r * 1.12, r * 0.56);
         ctx.fill();
         ctx.stroke();
 
-        // Layer 2: Inner dark screen panel
-        ctx.fillStyle = pal.panel;
+        // Inner gradient trim ring
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = r * 0.08;
         ctx.beginPath();
-        ctx.roundRect(-r * 0.66, -r * 0.54, r * 1.32, r * 1.08, r * 0.2);
-        ctx.fill();
-        ctx.lineWidth = inkW * 0.75;
+        ctx.roundRect(-r * 0.8, -r * 0.42, r * 1.6, r * 0.84, r * 0.42);
         ctx.stroke();
 
-        // Layer 3: Center star + mini D-pad & action dots
-        drawStar(ctx, 0, -r * 0.06, r * 0.34, r * 0.15, 5);
+        // Center star + side dots
+        drawStar(ctx, 0, 0, r * 0.28, r * 0.12, 5);
         ctx.fillStyle = pal.secondary;
         ctx.fill();
-        ctx.stroke();
-
-        ctx.fillStyle = pal.highlight;
-        ctx.beginPath();
-        ctx.arc(-r * 0.38, r * 0.28, r * 0.07, 0, Math.PI * 2);
-        ctx.arc(r * 0.32, r * 0.28, r * 0.07, 0, Math.PI * 2);
-        ctx.fill();
-
-        drawSparkle(ctx, r * 0.84, -r * 0.72, r * 0.17, pal.secondary, ink, inkW);
-      } else if (type === "ribbonCrest") {
-        // Layer 1: Shield crest top
-        ctx.beginPath();
-        ctx.moveTo(0, -r * 0.92);
-        ctx.quadraticCurveTo(r * 0.78, -r * 0.76, r * 0.78, -r * 0.12);
-        ctx.quadraticCurveTo(r * 0.7, r * 0.56, 0, r * 0.88);
-        ctx.quadraticCurveTo(-r * 0.7, r * 0.56, -r * 0.78, -r * 0.12);
-        ctx.quadraticCurveTo(-r * 0.78, -r * 0.76, 0, -r * 0.92);
-        ctx.closePath();
-        ctx.fillStyle = grad;
-        ctx.fill();
         ctx.strokeStyle = ink;
-        ctx.lineWidth = inkW;
+        ctx.lineWidth = inkW * 0.65;
         ctx.stroke();
 
-        // Layer 2: Top emblem star
-        drawStar(ctx, 0, -r * 0.36, r * 0.26, r * 0.12, 5);
-        ctx.fillStyle = pal.highlight;
-        ctx.fill();
-        ctx.lineWidth = inkW * 0.7;
-        ctx.stroke();
-
-        // Layer 3: Layered banner ribbon across lower-middle
-        ctx.fillStyle = pal.highlight;
-        ctx.lineWidth = inkW * 0.85;
-        ctx.beginPath();
-        ctx.roundRect(-r * 0.92, r * 0.02, r * 1.84, r * 0.42, r * 0.14);
-        ctx.fill();
-        ctx.stroke();
-
-        // Ribbon accent stripe inside banner
         ctx.fillStyle = pal.primary;
         ctx.beginPath();
-        ctx.roundRect(-r * 0.72, r * 0.13, r * 1.44, r * 0.2, r * 0.08);
+        ctx.arc(-r * 0.46, 0, r * 0.08, 0, Math.PI * 2);
+        ctx.arc(r * 0.46, 0, r * 0.08, 0, Math.PI * 2);
         ctx.fill();
 
-        drawSparkle(ctx, -r * 0.82, -r * 0.68, r * 0.15, pal.secondary, ink, inkW);
-      } else if (type === "boltEmblem") {
-        // Layer 1: Tilted hexagon emblem
-        ctx.save();
-        ctx.rotate(-0.18);
+        drawSparkle(ctx, r * 0.84, -r * 0.58, r * 0.16, pal.secondary, ink, inkW);
+      } else if (type === "retroBurstTag") {
+        // Bold 10-point modern burst emblem
+        const points = 10;
         ctx.beginPath();
-        for (let i = 0; i < 6; i++) {
-          const ang = (i * Math.PI) / 3;
-          const x = Math.cos(ang) * r * 0.88;
-          const y = Math.sin(ang) * r * 0.88;
+        for (let i = 0; i < points * 2; i++) {
+          const rad = i % 2 === 0 ? r * 0.92 : r * 0.72;
+          const ang = (i * Math.PI) / points;
+          const x = Math.cos(ang) * rad;
+          const y = Math.sin(ang) * rad;
           if (i === 0) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
         }
         ctx.closePath();
-        ctx.fillStyle = pal.panel;
+        ctx.fillStyle = grad;
         ctx.fill();
         ctx.strokeStyle = ink;
         ctx.lineWidth = inkW;
         ctx.stroke();
 
-        // Layer 2: Inner colored ring
+        // Inner dark medallion
         ctx.beginPath();
-        ctx.arc(0, 0, r * 0.62, 0, Math.PI * 2);
-        ctx.strokeStyle = grad;
-        ctx.lineWidth = r * 0.14;
+        ctx.arc(0, 0, r * 0.48, 0, Math.PI * 2);
+        ctx.fillStyle = pal.dark;
+        ctx.fill();
+        ctx.lineWidth = inkW * 0.75;
         ctx.stroke();
 
-        // Layer 3: Bold lightning bolt
+        drawStar(ctx, 0, 0, r * 0.26, r * 0.11, 4);
+        ctx.fillStyle = pal.light;
+        ctx.fill();
+
+        drawSparkle(ctx, -r * 0.82, -r * 0.65, r * 0.15, pal.light, ink, inkW);
+      } else if (type === "glassFrameCard") {
+        // Modern UI/Sticker window frame
+        ctx.fillStyle = grad;
+        ctx.strokeStyle = ink;
+        ctx.lineWidth = inkW;
         ctx.beginPath();
-        ctx.moveTo(r * 0.16, -r * 0.56);
-        ctx.lineTo(-r * 0.38, r * 0.04);
+        ctx.roundRect(-r * 0.86, -r * 0.78, r * 1.72, r * 1.56, r * 0.24);
+        ctx.fill();
+        ctx.stroke();
+
+        // Top bar strip
+        ctx.fillStyle = pal.dark;
+        ctx.beginPath();
+        ctx.roundRect(-r * 0.86, -r * 0.78, r * 1.72, r * 0.34, [r * 0.24, r * 0.24, 0, 0]);
+        ctx.fill();
+        ctx.stroke();
+
+        // Three window dots
+        [pal.primary, pal.secondary, pal.light].forEach((c, idx) => {
+          ctx.fillStyle = c;
+          ctx.beginPath();
+          ctx.arc(-r * 0.56 + idx * r * 0.22, -r * 0.61, r * 0.065, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        // Inner content box + emblem
+        ctx.fillStyle = pal.dark;
+        ctx.beginPath();
+        ctx.roundRect(-r * 0.64, -r * 0.28, r * 1.28, r * 0.86, r * 0.16);
+        ctx.fill();
+        ctx.lineWidth = inkW * 0.7;
+        ctx.stroke();
+
+        drawStar(ctx, 0, r * 0.15, r * 0.28, r * 0.12, 5);
+        ctx.fillStyle = pal.secondary;
+        ctx.fill();
+        ctx.stroke();
+
+        drawSparkle(ctx, r * 0.84, -r * 0.72, r * 0.16, pal.secondary, ink, inkW);
+      } else if (type === "turboBoltBadge") {
+        // Sleek modern emblem with lightning & energy lines
+        ctx.save();
+        ctx.rotate(-0.14);
+        ctx.beginPath();
+        ctx.arc(0, 0, r * 0.82, 0, Math.PI * 2);
+        ctx.fillStyle = pal.dark;
+        ctx.fill();
+        ctx.strokeStyle = ink;
+        ctx.lineWidth = inkW;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(0, 0, r * 0.66, 0, Math.PI * 2);
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = r * 0.09;
+        ctx.stroke();
+
+        // Bold lightning bolt
+        ctx.beginPath();
+        ctx.moveTo(r * 0.14, -r * 0.52);
+        ctx.lineTo(-r * 0.36, r * 0.04);
         ctx.lineTo(-r * 0.02, r * 0.04);
-        ctx.lineTo(-r * 0.18, r * 0.56);
-        ctx.lineTo(r * 0.38, -r * 0.05);
+        ctx.lineTo(-r * 0.16, r * 0.52);
+        ctx.lineTo(r * 0.36, -r * 0.05);
         ctx.lineTo(r * 0.02, -r * 0.05);
         ctx.closePath();
         ctx.fillStyle = pal.secondary;
         ctx.fill();
         ctx.strokeStyle = ink;
-        ctx.lineWidth = inkW * 0.85;
+        ctx.lineWidth = inkW * 0.8;
         ctx.stroke();
         ctx.restore();
 
-        drawSparkle(ctx, r * 0.82, -r * 0.68, r * 0.18, pal.primary, ink, inkW);
-      } else if (type === "flameHeart") {
-        // Layer 1: Bold heart base
+        drawSparkle(ctx, r * 0.82, -r * 0.66, r * 0.17, pal.primary, ink, inkW);
+      } else if (type === "vibeCatMascot") {
+        // Modern cute cat ears + face
+        ctx.fillStyle = grad;
+        ctx.strokeStyle = ink;
+        ctx.lineWidth = inkW;
+
+        // Left & right cat ears
         ctx.beginPath();
-        ctx.moveTo(0, r * 0.88);
-        ctx.bezierCurveTo(-r * 1.08, r * 0.15, -r * 0.9, -r * 0.88, 0, -r * 0.32);
-        ctx.bezierCurveTo(r * 0.9, -r * 0.88, r * 1.08, r * 0.15, 0, r * 0.88);
+        ctx.moveTo(-r * 0.68, -r * 0.32);
+        ctx.lineTo(-r * 0.78, -r * 0.92);
+        ctx.lineTo(-r * 0.24, -r * 0.68);
         ctx.closePath();
-        ctx.fillStyle = grad;
         ctx.fill();
-        ctx.strokeStyle = ink;
-        ctx.lineWidth = inkW;
         ctx.stroke();
 
-        // Layer 2: Glossy highlight arc on left lobe
-        ctx.strokeStyle = pal.highlight;
-        ctx.lineWidth = r * 0.09;
         ctx.beginPath();
-        ctx.arc(-r * 0.42, -r * 0.25, r * 0.22, Math.PI * 1.1, Math.PI * 1.75);
-        ctx.stroke();
-
-        // Layer 3: Center mini star accent
-        drawStar(ctx, 0, r * 0.08, r * 0.24, r * 0.1, 5);
-        ctx.fillStyle = pal.highlight;
+        ctx.moveTo(r * 0.68, -r * 0.32);
+        ctx.lineTo(r * 0.78, -r * 0.92);
+        ctx.lineTo(r * 0.24, -r * 0.68);
+        ctx.closePath();
         ctx.fill();
-        ctx.strokeStyle = ink;
-        ctx.lineWidth = inkW * 0.7;
         ctx.stroke();
 
-        drawSparkle(ctx, r * 0.82, -r * 0.68, r * 0.17, pal.secondary, ink, inkW);
-      } else {
-        // Expressive Mascots with brows, shading & details
+        // Rounded cat head
         ctx.beginPath();
-        ctx.arc(0, 0, r * 0.82, 0, Math.PI * 2);
-        ctx.fillStyle = grad;
+        ctx.arc(0, r * 0.06, r * 0.76, 0, Math.PI * 2);
         ctx.fill();
-        ctx.strokeStyle = ink;
-        ctx.lineWidth = inkW;
-        ctx.stroke();
-
-        // Subtle inner shine on upper-left
-        ctx.strokeStyle = pal.highlight;
-        ctx.lineWidth = r * 0.07;
-        ctx.beginPath();
-        ctx.arc(0, 0, r * 0.68, Math.PI * 1.15, Math.PI * 1.65);
         ctx.stroke();
 
         // Cheeks
         ctx.fillStyle = pal.cheek;
         ctx.beginPath();
-        ctx.ellipse(-r * 0.45, r * 0.16, r * 0.14, r * 0.09, 0, 0, Math.PI * 2);
-        ctx.ellipse(r * 0.45, r * 0.16, r * 0.14, r * 0.09, 0, 0, Math.PI * 2);
+        ctx.ellipse(-r * 0.44, r * 0.22, r * 0.13, r * 0.08, 0, 0, Math.PI * 2);
+        ctx.ellipse(r * 0.44, r * 0.22, r * 0.13, r * 0.08, 0, 0, Math.PI * 2);
         ctx.fill();
 
-        if (type === "hypeMascot") {
-          // Excited brows
+        // Eyes with catchlights
+        [-r * 0.26, r * 0.26].forEach((ex) => {
+          ctx.beginPath();
+          ctx.arc(ex, -r * 0.04, r * 0.14, 0, Math.PI * 2);
+          ctx.fillStyle = pal.dark;
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(ex - r * 0.04, -r * 0.08, r * 0.045, 0, Math.PI * 2);
+          ctx.fillStyle = pal.light;
+          ctx.fill();
+        });
+
+        // Cat smile
+        ctx.strokeStyle = ink;
+        ctx.lineWidth = inkW * 0.75;
+        ctx.beginPath();
+        ctx.arc(-r * 0.08, r * 0.18, r * 0.09, 0.1 * Math.PI, 0.9 * Math.PI);
+        ctx.arc(r * 0.08, r * 0.18, r * 0.09, 0.1 * Math.PI, 0.9 * Math.PI);
+        ctx.stroke();
+
+        drawSparkle(ctx, r * 0.84, -r * 0.66, r * 0.15, pal.secondary, ink, inkW);
+      } else {
+        // Modernized expressive characters: shadesVibeMascot, starryShockMascot, chillMoonMascot
+        ctx.beginPath();
+        ctx.arc(0, 0, r * 0.8, 0, Math.PI * 2);
+        ctx.fillStyle = grad;
+        ctx.fill();
+        ctx.strokeStyle = ink;
+        ctx.lineWidth = inkW;
+        ctx.stroke();
+
+        // Glossy top-left highlight
+        ctx.strokeStyle = pal.light;
+        ctx.lineWidth = r * 0.065;
+        ctx.beginPath();
+        ctx.arc(0, 0, r * 0.66, Math.PI * 1.15, Math.PI * 1.62);
+        ctx.stroke();
+
+        // Cheeks
+        ctx.fillStyle = pal.cheek;
+        ctx.beginPath();
+        ctx.ellipse(-r * 0.44, r * 0.16, r * 0.13, r * 0.085, 0, 0, Math.PI * 2);
+        ctx.ellipse(r * 0.44, r * 0.16, r * 0.13, r * 0.085, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (type === "shadesVibeMascot") {
+          ctx.fillStyle = pal.dark;
           ctx.strokeStyle = ink;
-          ctx.lineWidth = inkW * 0.8;
+          ctx.lineWidth = inkW * 0.75;
           ctx.beginPath();
-          ctx.moveTo(-r * 0.42, -r * 0.36);
-          ctx.lineTo(-r * 0.12, -r * 0.42);
-          ctx.moveTo(r * 0.42, -r * 0.36);
-          ctx.lineTo(r * 0.12, -r * 0.42);
-          ctx.stroke();
-
-          // Eyes with white catchlight
-          [-r * 0.26, r * 0.26].forEach((ex) => {
-            ctx.beginPath();
-            ctx.arc(ex, -r * 0.12, r * 0.18, 0, Math.PI * 2);
-            ctx.fillStyle = pal.highlight;
-            ctx.fill();
-            ctx.strokeStyle = ink;
-            ctx.lineWidth = inkW * 0.7;
-            ctx.stroke();
-
-            ctx.beginPath();
-            ctx.arc(ex, -r * 0.12, r * 0.09, 0, Math.PI * 2);
-            ctx.fillStyle = ink;
-            ctx.fill();
-
-            ctx.beginPath();
-            ctx.arc(ex - r * 0.04, -r * 0.17, r * 0.035, 0, Math.PI * 2);
-            ctx.fillStyle = pal.highlight;
-            ctx.fill();
-          });
-
-          // Open happy mouth + tongue
-          ctx.beginPath();
-          ctx.arc(0, r * 0.14, r * 0.34, 0.1 * Math.PI, 0.9 * Math.PI);
-          ctx.closePath();
-          ctx.fillStyle = ink;
-          ctx.fill();
-
-          ctx.beginPath();
-          ctx.arc(0, r * 0.34, r * 0.18, Math.PI, Math.PI * 2);
-          ctx.fillStyle = pal.primary;
-          ctx.fill();
-
-          drawSparkle(ctx, r * 0.84, -r * 0.68, r * 0.18, pal.secondary, ink, inkW);
-        } else if (type === "coolMascot") {
-          // Cool dark visor
-          ctx.fillStyle = pal.panel;
-          ctx.strokeStyle = ink;
-          ctx.lineWidth = inkW * 0.8;
-          ctx.beginPath();
-          ctx.roundRect(-r * 0.62, -r * 0.3, r * 0.54, r * 0.3, r * 0.08);
-          ctx.roundRect(r * 0.08, -r * 0.3, r * 0.54, r * 0.3, r * 0.08);
+          ctx.roundRect(-r * 0.6, -r * 0.28, r * 0.52, r * 0.28, r * 0.08);
+          ctx.roundRect(r * 0.08, -r * 0.28, r * 0.52, r * 0.28, r * 0.08);
           ctx.fill();
           ctx.stroke();
-          ctx.fillRect(-r * 0.08, -r * 0.22, r * 0.16, r * 0.09);
+          ctx.fillRect(-r * 0.08, -r * 0.21, r * 0.16, r * 0.08);
 
-          // Visor slash highlight
           ctx.strokeStyle = pal.secondary;
-          ctx.lineWidth = r * 0.045;
+          ctx.lineWidth = r * 0.04;
           ctx.beginPath();
-          ctx.moveTo(-r * 0.48, -r * 0.22);
-          ctx.lineTo(-r * 0.28, -r * 0.05);
+          ctx.moveTo(-r * 0.46, -r * 0.22);
+          ctx.lineTo(-r * 0.28, -r * 0.06);
           ctx.moveTo(r * 0.2, -r * 0.22);
-          ctx.lineTo(r * 0.4, -r * 0.05);
+          ctx.lineTo(r * 0.38, -r * 0.06);
           ctx.stroke();
 
-          // Confident smirk
-          ctx.strokeStyle = ink;
-          ctx.lineWidth = inkW * 0.85;
-          ctx.beginPath();
-          ctx.arc(0, r * 0.22, r * 0.28, 0.15 * Math.PI, 0.8 * Math.PI);
-          ctx.stroke();
-
-          drawSparkle(ctx, -r * 0.82, -r * 0.65, r * 0.15, pal.secondary, ink, inkW);
-        } else if (type === "shockMascot") {
-          // Raised brows
           ctx.strokeStyle = ink;
           ctx.lineWidth = inkW * 0.8;
           ctx.beginPath();
-          ctx.arc(-r * 0.26, -r * 0.38, r * 0.14, Math.PI * 1.15, Math.PI * 1.85);
-          ctx.stroke();
-          ctx.beginPath();
-          ctx.arc(r * 0.26, -r * 0.38, r * 0.14, Math.PI * 1.15, Math.PI * 1.85);
+          ctx.arc(0, r * 0.22, r * 0.26, 0.15 * Math.PI, 0.8 * Math.PI);
           ctx.stroke();
 
-          // Wide surprised eyes
+          drawSparkle(ctx, r * 0.82, -r * 0.66, r * 0.16, pal.secondary, ink, inkW);
+        } else if (type === "starryShockMascot") {
           [-r * 0.26, r * 0.26].forEach((ex) => {
             ctx.beginPath();
-            ctx.arc(ex, -r * 0.14, r * 0.17, 0, Math.PI * 2);
-            ctx.fillStyle = pal.highlight;
+            ctx.arc(ex, -r * 0.14, r * 0.16, 0, Math.PI * 2);
+            ctx.fillStyle = pal.light;
             ctx.fill();
             ctx.strokeStyle = ink;
             ctx.lineWidth = inkW * 0.7;
@@ -670,41 +666,39 @@
 
             ctx.beginPath();
             ctx.arc(ex, -r * 0.14, r * 0.065, 0, Math.PI * 2);
-            ctx.fillStyle = ink;
+            ctx.fillStyle = pal.dark;
             ctx.fill();
           });
 
-          // Surprised O mouth
           ctx.beginPath();
-          ctx.ellipse(0, r * 0.28, r * 0.17, r * 0.23, 0, 0, Math.PI * 2);
-          ctx.fillStyle = pal.panel;
+          ctx.ellipse(0, r * 0.28, r * 0.16, r * 0.21, 0, 0, Math.PI * 2);
+          ctx.fillStyle = pal.dark;
           ctx.fill();
           ctx.strokeStyle = ink;
-          ctx.lineWidth = inkW * 0.75;
+          ctx.lineWidth = inkW * 0.7;
           ctx.stroke();
 
-          drawSparkle(ctx, r * 0.82, -r * 0.58, r * 0.18, pal.highlight, ink, inkW);
+          drawSparkle(ctx, r * 0.82, -r * 0.62, r * 0.18, pal.secondary, ink, inkW);
         } else {
-          // cozyMascot: calm happy arcs + soft smile + star accent
           ctx.strokeStyle = ink;
-          ctx.lineWidth = inkW * 0.85;
+          ctx.lineWidth = inkW * 0.8;
           ctx.beginPath();
-          ctx.arc(-r * 0.26, -r * 0.1, r * 0.16, Math.PI * 1.1, Math.PI * 1.9);
+          ctx.arc(-r * 0.26, -r * 0.1, r * 0.15, Math.PI * 1.1, Math.PI * 1.9);
           ctx.stroke();
           ctx.beginPath();
-          ctx.arc(r * 0.26, -r * 0.1, r * 0.16, Math.PI * 1.1, Math.PI * 1.9);
+          ctx.arc(r * 0.26, -r * 0.1, r * 0.15, Math.PI * 1.1, Math.PI * 1.9);
           ctx.stroke();
 
           ctx.beginPath();
           ctx.arc(0, r * 0.16, r * 0.22, 0.15 * Math.PI, 0.85 * Math.PI);
           ctx.stroke();
 
-          drawSparkle(ctx, r * 0.8, -r * 0.7, r * 0.16, pal.secondary, ink, inkW);
+          drawSparkle(ctx, r * 0.8, -r * 0.68, r * 0.16, pal.secondary, ink, inkW);
         }
       }
 
       if (cycle > 0) {
-        drawSparkle(ctx, -r * 0.78, r * 0.74, r * (0.12 + (cycle % 3) * 0.03), pal.secondary, ink, inkW);
+        drawSparkle(ctx, -r * 0.78, r * 0.72, r * (0.12 + (cycle % 3) * 0.03), pal.secondary, ink, inkW);
       }
     }
 
@@ -716,9 +710,9 @@
       const ctx = canvas.getContext("2d");
       ctx.clearRect(0, 0, size, size);
 
-      const type = pickDesign(options.designStyle, index);
-      const cycle = Math.floor(index / ALL_DESIGNS.length);
-      const themeList = THEMES[options.theme] || THEMES.pop;
+      const type = pickModernDesign(options.designStyle, index);
+      const cycle = Math.floor(index / ALL_MODERN.length);
+      const themeList = THEMES[options.theme] || THEMES.modern;
       const pal = themeList[(index + cycle) % themeList.length];
 
       const radius = size * 0.35;
@@ -733,7 +727,7 @@
       octx.save();
       octx.translate(size / 2, size / 2);
       octx.rotate(tiltRad);
-      drawDesignArtwork(octx, type, radius, pal, options.inkColor, cycle);
+      drawModernArtwork(octx, type, radius, pal, options.inkColor, cycle);
       octx.restore();
 
       ctx.save();
@@ -804,7 +798,7 @@
       countBadge.textContent = "0 stickers";
       zipBtn.disabled = true;
       renderBtn.disabled = true;
-      statusText.textContent = `Generating ${count} HD stickers (${options.size}×${options.size}px)...`;
+      statusText.textContent = `Generating ${count} modern HD stickers (${options.size}×${options.size}px)...`;
 
       for (let i = 0; i < count; i++) {
         if (token !== renderToken) return;
@@ -842,7 +836,7 @@
         countBadge.textContent = `${generatedItems.length} sticker${generatedItems.length > 1 ? "s" : ""}`;
       }
 
-      statusText.textContent = `${generatedItems.length} HD transparent PNGs ready.`;
+      statusText.textContent = `${generatedItems.length} modern HD PNGs ready.`;
       zipBtn.disabled = generatedItems.length === 0;
       renderBtn.disabled = false;
     }
@@ -860,7 +854,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = `design-stickers-${generatedItems.length}.zip`;
+        a.download = `modern-stickers-${generatedItems.length}.zip`;
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
