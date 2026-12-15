@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HD Bulk Sticker & Gaming Text Generator</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --panel: #131a26;
+      --panel-2: #1a2334;
+      --border: #28344b;
+      --text: #eef3fb;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --danger: #f87171;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h1 {
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .card + .card {
+      margin-top: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+
+    textarea, select, input[type="color"], input[type="range"] {
+      width: 100%;
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.9rem;
+    }
+
+    textarea {
+      min-height: 190px;
+      resize: vertical;
+      font-family: inherit;
+    }
+
+    input[type="color"] {
+      height: 38px;
+      padding: 2px 4px;
+      cursor: pointer;
+    }
+
+    input[type="range"] {
+      padding: 4px 0;
+      border: none;
+      background: transparent;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .range-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    button {
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.15s ease, transform 0.08s ease;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #061018;
+    }
+
+    .btn-success {
+      background: var(--accent-2);
+      color: #05160b;
+    }
+
+    .btn-secondary {
+      background: var(--panel-2);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .status {
+      margin-top: 10px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      min-height: 20px;
+    }
+
+    .preview-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .count-badge {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .preview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 14px;
+    }
+
+    .sticker-tile {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* Checkerboard background shows transparent PNG area clearly */
+    .checkerboard {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 8px;
+      background-color: #1e293b;
+      background-image:
+        linear-gradient(45deg, #283548 25%, transparent 25%),
+        linear-gradient(-45deg, #283548 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #283548 75%),
+        linear-gradient(-45deg, transparent 75%, #283548 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 8px;
+    }
+
+    .checkerboard img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .sticker-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: #e2e8f0;
+    }
+
+    .tile-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-sm {
+      padding: 5px 9px;
+      font-size: 0.78rem;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>HD Bulk Sticker & Text Generator</h1>
+        <p class="subtitle">Ek line = ek transparent HD PNG sticker (Print-on-Demand & digital packs ke liye ready)</p>
+      </div>
+      <div class="btn-group">
+        <button id="renderBtn" class="btn-primary" type="button">Generate All</button>
+        <button id="zipBtn" class="btn-success" type="button" disabled>Download ZIP</button>
+      </div>
+    </header>
+
+    <div class="grid">
+      <div>
+        <div class="card">
+          <div class="field">
+            <label for="linesInput">Lines (Har line ek naya sticker banayegi)</label>
+            <textarea id="linesInput" placeholder="AFK FOR SNACKS&#10;ONE MORE GAME&#10;LOW HP HIGH HOPES&#10;PAUSE IS A MYTH&#10;CLUTCH OR NOTHING">AFK FOR SNACKS
+ONE MORE GAME
+LOW HP HIGH HOPES
+PAUSE IS A MYTH
+CLUTCH OR NOTHING
+SLEEP IS OPTIONAL
+PRO AT LOSING
+LAG IRL
+COZY MODE ON
+NO MERCY TODAY</textarea>
+          </div>
+          <div class="btn-group">
+            <button id="sampleBtn" class="btn-secondary btn-sm" type="button">Load 20 Gaming Lines</button>
+            <button id="clearBtn" class="btn-secondary btn-sm" type="button">Clear</button>
+          </div>
+          <div id="statusText" class="status">Ready.</div>
+        </div>
+
+        <div class="card">
+          <div class="row-2">
+            <div>
+              <label for="sizeSelect">HD Resolution</label>
+              <select id="sizeSelect">
+                <option value="2400">2400 × 2400 px</option>
+                <option value="3000" selected>3000 × 3000 px (POD Ideal)</option>
+                <option value="3600">3600 × 3600 px (Ultra HD)</option>
+              </select>
+            </div>
+            <div>
+              <label for="fontSelect">Font Style</label>
+              <select id="fontSelect">
+                <option value="Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif" selected>Bold Block (Impact)</option>
+                <option value="'Arial Black', Gadget, sans-serif">Heavy Sans (Arial Black)</option>
+                <option value="'Trebuchet MS', 'Lucida Sans Unicode', sans-serif">Clean Arcade (Trebuchet)</option>
+                <option value="'Courier New', Courier, monospace">Retro Mono (Courier)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div>
+              <label for="textColor">Text Color</label>
+              <input id="textColor" type="color" value="#ffffff" />
+            </div>
+            <div>
+              <label for="outlineColor">Die-Cut Border Color</label>
+              <input id="outlineColor" type="color" value="#0f172a" />
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="range-header">
+              <span>Sticker Border Thickness</span>
+              <span id="borderVal">18</span>
+            </div>
+            <input id="borderRange" type="range" min="0" max="45" step="1" value="18" />
+          </div>
+
+          <div class="field">
+            <div class="range-header">
+              <span>Font Scale</span>
+              <span id="scaleVal">100%</span>
+            </div>
+            <input id="scaleRange" type="range" min="60" max="135" step="5" value="100" />
+          </div>
+
+          <div class="field">
+            <div class="range-header">
+              <span>Tilt Angle (deg)</span>
+              <span id="tiltVal">-4°</span>
+            </div>
+            <input id="tiltRange" type="range" min="-20" max="20" step="1" value="-4" />
+          </div>
+
+          <div class="field">
+            <label for="shadowSelect">Drop Shadow</label>
+            <select id="shadowSelect">
+              <option value="medium" selected>Medium Sticker Shadow</option>
+              <option value="strong">Strong Pop Shadow</option>
+              <option value="none">No Shadow</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="preview-header">
+          <h2>Generated Stickers Preview</h2>
+          <span id="countBadge" class="count-badge">0 stickers</span>
+        </div>
+        <div id="previewGrid" class="preview-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SAMPLE_20_LINES = [
+      "AFK FOR SNACKS",
+      "ONE MORE ROUND",
+      "LOW HP HIGH HOPES",
+      "PAUSE IS A MYTH",
+      "CLUTCH OR NOTHING",
+      "LAG IRL",
+      "SLEEP IS OPTIONAL",
+      "COZY GAMING ONLY",
+      "RESPAWN LOADING",
+      "MY PING IS FINE",
+      "DO NOT DISTURB IN GAME",
+      "BAD AIM GOOD VIBES",
+      "LATE NIGHT LOBBY",
+      "SAVE FILE SACRED",
+      "NO AFK ALLOWED",
+      "MAIN CHARACTER ENERGY",
+      "STRICTLY CASUAL",
+      "GG NO RE",
+      "CTRL ALT DEFEAT",
+      "BUILT DIFFERENT AT 2AM"
+    ];
+
+    const linesInput = document.getElementById("linesInput");
+    const sizeSelect = document.getElementById("sizeSelect");
+    const fontSelect = document.getElementById("fontSelect");
+    const textColor = document.getElementById("textColor");
+    const outlineColor = document.getElementById("outlineColor");
+    const borderRange = document.getElementById("borderRange");
+    const scaleRange = document.getElementById("scaleRange");
+    const tiltRange = document.getElementById("tiltRange");
+    const shadowSelect = document.getElementById("shadowSelect");
+
+    const borderVal = document.getElementById("borderVal");
+    const scaleVal = document.getElementById("scaleVal");
+    const tiltVal = document.getElementById("tiltVal");
+    const statusText = document.getElementById("statusText");
+    const countBadge = document.getElementById("countBadge");
+    const previewGrid = document.getElementById("previewGrid");
+
+    const renderBtn = document.getElementById("renderBtn");
+    const zipBtn = document.getElementById("zipBtn");
+    const sampleBtn = document.getElementById("sampleBtn");
+    const clearBtn = document.getElementById("clearBtn");
+
+    let generatedItems = []; // { name, dataUrl, blob }
+
+    function updateLabels() {
+      borderVal.textContent = borderRange.value;
+      scaleVal.textContent = scaleRange.value + "%";
+      const deg = Number(tiltRange.value);
+      tiltVal.textContent = (deg > 0 ? "+" + deg : deg) + "°";
+    }
+
+    function sanitizeFilename(text, index) {
+      const cleaned = text
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "")
+        .slice(0, 36);
+      return `${String(index + 1).padStart(2, "0")}-${cleaned || "sticker"}.png`;
+    }
+
+    function wrapText(ctx, text, maxWidth, fontSize, fontFamily) {
+      ctx.font = `900 ${fontSize}px ${fontFamily}`;
+      const words = text.trim().split(/\s+/).filter(Boolean);
+      if (words.length === 0) return [];
+
+      const lines = [];
+      let currentLine = words[0];
+
+      for (let i = 1; i < words.length; i++) {
+        const testLine = currentLine + " " + words[i];
+        if (ctx.measureText(testLine).width <= maxWidth) {
+          currentLine = testLine;
+        } else {
+          lines.push(currentLine);
+          currentLine = words[i];
+        }
+      }
+      lines.push(currentLine);
+      return lines;
+    }
+
+    function renderSingleSticker(text, options) {
+      const size = options.size;
+      const canvas = document.createElement("canvas");
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext("2d");
+
+      // Transparent canvas by default (no fillRect)
+      ctx.clearRect(0, 0, size, size);
+
+      const padding = size * 0.14;
+      const maxWidth = size - padding * 2;
+      const maxHeight = size - padding * 2;
+
+      const scaleFactor = options.scale / 100;
+      let fontSize = Math.round(size * 0.13 * scaleFactor);
+      fontSize = Math.max(48, Math.min(fontSize, Math.round(size * 0.24)));
+
+      let wrapped = wrapText(ctx, text, maxWidth, fontSize, options.font);
+      let lineHeight = fontSize * 1.18;
+
+      // Shrink font if multi-line height exceeds safe area or single word is wider than maxWidth
+      let guard = 0;
+      while (guard < 40) {
+        wrapped = wrapText(ctx, text, maxWidth, fontSize, options.font);
+        lineHeight = fontSize * 1.18;
+        const totalHeight = wrapped.length * lineHeight;
+        const widestLine = Math.max(...wrapped.map((l) => ctx.measureText(l).width), 0);
+
+        if (totalHeight <= maxHeight && widestLine <= maxWidth) break;
+        fontSize = Math.max(36, Math.round(fontSize * 0.92));
+        guard++;
+      }
+
+      ctx.save();
+      ctx.translate(size / 2, size / 2);
+      ctx.rotate((options.tilt * Math.PI) / 180);
+
+      ctx.font = `900 ${fontSize}px ${options.font}`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.lineJoin = "round";
+      ctx.miterLimit = 2;
+
+      // Scale stroke relative to canvas size (3000px baseline)
+      const strokeWidth = options.border * (size / 3000) * 2.2;
+      const totalBlockHeight = wrapped.length * lineHeight;
+      const startY = -totalBlockHeight / 2 + lineHeight / 2;
+
+      if (options.shadow !== "none") {
+        ctx.save();
+        const blur = options.shadow === "strong" ? size * 0.022 : size * 0.012;
+        const offsetY = options.shadow === "strong" ? size * 0.016 : size * 0.009;
+        ctx.shadowColor = "rgba(0, 0, 0, 0.45)";
+        ctx.shadowBlur = blur;
+        ctx.shadowOffsetX = 0;
+        ctx.shadowOffsetY = offsetY;
+
+        if (strokeWidth > 0) {
+          ctx.strokeStyle = options.outlineColor;
+          ctx.lineWidth = strokeWidth;
+          wrapped.forEach((line, idx) => {
+            ctx.strokeText(line, 0, startY + idx * lineHeight);
+          });
+        }
+        ctx.fillStyle = options.textColor;
+        wrapped.forEach((line, idx) => {
+          ctx.fillText(line, 0, startY + idx * lineHeight);
+        });
+        ctx.restore();
+      }
+
+      // Crisp foreground border & fill
+      if (strokeWidth > 0) {
+        ctx.strokeStyle = options.outlineColor;
+        ctx.lineWidth = strokeWidth;
+        wrapped.forEach((line, idx) => {
+          ctx.strokeText(line, 0, startY + idx * lineHeight);
+        });
+      }
+
+      ctx.fillStyle = options.textColor;
+      wrapped.forEach((line, idx) => {
+        ctx.fillText(line, 0, startY + idx * lineHeight);
+      });
+
+      ctx.restore();
+
+      return new Promise((resolve) => {
+        canvas.toBlob((blob) => {
+          const dataUrl = canvas.toDataURL("image/png");
+          resolve({ blob, dataUrl });
+        }, "image/png");
+      });
+    }
+
+    function triggerSingleDownload(item) {
+      const a = document.createElement("a");
+      a.href = item.dataUrl;
+      a.download = item.name;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    async function generateAllStickers() {
+      const rawLines = linesInput.value
+        .split(/\r?\n/)
+        .map((l) => l.trim())
+        .filter(Boolean);
+
+      previewGrid.innerHTML = "";
+      generatedItems = [];
+      zipBtn.disabled = true;
+
+      if (rawLines.length === 0) {
+        countBadge.textContent = "0 stickers";
+        statusText.textContent = "Kam se kam ek line likho ya sample load karo.";
+        return;
+      }
+
+      renderBtn.disabled = true;
+      const options = {
+        size: Number(sizeSelect.value),
+        font: fontSelect.value,
+        textColor: textColor.value,
+        outlineColor: outlineColor.value,
+        border: Number(borderRange.value),
+        scale: Number(scaleRange.value),
+        tilt: Number(tiltRange.value),
+        shadow: shadowSelect.value
+      };
+
+      statusText.textContent = `Generating ${rawLines.length} HD stickers (${options.size}×${options.size}px)...`;
+
+      for (let i = 0; i < rawLines.length; i++) {
+        const line = rawLines[i];
+        const fileName = sanitizeFilename(line, i);
+        const { blob, dataUrl } = await renderSingleSticker(line, options);
+
+        const item = { name: fileName, text: line, blob, dataUrl };
+        generatedItems.push(item);
+
+        const tile = document.createElement("div");
+        tile.className = "sticker-tile";
+
+        const box = document.createElement("div");
+        box.className = "checkerboard";
+
+        const img = document.createElement("img");
+        img.src = dataUrl;
+        img.alt = line;
+        box.appendChild(img);
+
+        const label = document.createElement("div");
+        label.className = "sticker-label";
+        label.title = line;
+        label.textContent = `${i + 1}. ${line}`;
+
+        const actions = document.createElement("div");
+        actions.className = "tile-actions";
+
+        const dlBtn = document.createElement("button");
+        dlBtn.type = "button";
+        dlBtn.className = "btn-secondary btn-sm";
+        dlBtn.textContent = "Download PNG";
+        dlBtn.addEventListener("click", () => triggerSingleDownload(item));
+
+        actions.appendChild(dlBtn);
+        tile.appendChild(box);
+        tile.appendChild(label);
+        tile.appendChild(actions);
+        previewGrid.appendChild(tile);
+      }
+
+      countBadge.textContent = `${generatedItems.length} sticker${generatedItems.length > 1 ? "s" : ""}`;
+      statusText.textContent = `${generatedItems.length} transparent HD PNGs ready.`;
+      zipBtn.disabled = generatedItems.length === 0;
+      renderBtn.disabled = false;
+    }
+
+    async function downloadZip() {
+      if (!generatedItems.length || typeof JSZip === "undefined") {
+        statusText.textContent = "ZIP library load nahi hui ya koi sticker generated nahi hai.";
+        return;
+      }
+
+      zipBtn.disabled = true;
+      statusText.textContent = "ZIP file bana rahe hain...";
+
+      try {
+        const zip = new JSZip();
+        for (const item of generatedItems) {
+          zip.file(item.name, item.blob);
+        }
+        const zipBlob = await zip.generateAsync({ type: "blob" });
+        const url = URL.createObjectURL(zipBlob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `hd-stickers-${generatedItems.length}.zip`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        statusText.textContent = `ZIP download complete (${generatedItems.length} PNGs).`;
+      } catch (err) {
+        statusText.textContent = "ZIP banane mein error aaya.";
+      } finally {
+        zipBtn.disabled = false;
+      }
+    }
+
+    [borderRange, scaleRange, tiltRange].forEach((input) => {
+      input.addEventListener("input", () => {
+        updateLabels();
+        generateAllStickers();
+      });
+    });
+
+    [sizeSelect, fontSelect, textColor, outlineColor, shadowSelect].forEach((el) => {
+      el.addEventListener("change", generateAllStickers);
+    });
+
+    renderBtn.addEventListener("click", generateAllStickers);
+    zipBtn.addEventListener("click", downloadZip);
+
+    sampleBtn.addEventListener("click", () => {
+      linesInput.value = SAMPLE_20_LINES.join("\n");
+      generateAllStickers();
+    });
+
+    clearBtn.addEventListener("click", () => {
+      linesInput.value = "";
+      generateAllStickers();
+    });
+
+    updateLabels();
+    generateAllStickers();
+  </script>
+</body>
+</html>
